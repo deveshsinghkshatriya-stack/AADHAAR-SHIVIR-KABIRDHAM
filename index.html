@@ -85,7 +85,7 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
       margin-bottom: 12px;
     }
@@ -95,18 +95,154 @@
       border-radius: 10px;
       padding: 9px 12px;
       border-left: 4px solid var(--primary);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stat-box.clickable { cursor: pointer; }
+    .stat-box.clickable:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
     }
     .stat-box.green { border-left-color: var(--success); }
-    .stat-box.amber { border-left-color: var(--warning); }
+    .stat-box.amber { border-left-color: var(--danger); background: #fffafb; }
     .stat-box.purple { border-left-color: var(--admin); }
     .stat-box.teal { border-left-color: var(--op2); }
+    .stat-box.sky { border-left-color: #0284c7; background: #f8fcff; }
+    .stat-box.orange { border-left-color: #d97706; background: #fffbeb; }
     .stat-title { font-size: 11.5px; color: var(--muted); font-weight: 600; }
     .stat-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .stat-box.amber .stat-val { color: #b91c1c; }
     .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .stat-link-hint { color: #1d4ed8; font-weight: 700; }
+    .stat-box.amber .stat-link-hint { color: #b91c1c; }
+
+    /* Block-wise Progress Bars */
+    .block-prog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 9px;
+    }
+    .block-prog-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .block-prog-item:hover { border-color: #2563eb; background: #eff6ff; }
+    .block-prog-item.active { border: 2px solid #1d4ed8; background: #eff6ff; }
+    .block-prog-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 12.5px; margin-bottom: 5px; }
+    .prog-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 5px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #22c55e); border-radius: 999px; transition: width 0.3s ease; }
+    .block-prog-meta { font-size: 11px; color: #475569; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
+    /* Operator-wise Dashboard */
+    .op-dash-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .op-dash-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .op-dash-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .op-dash-controls input[type="text"], .op-dash-controls select {
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+    }
+    .op-chips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 7px;
+      max-height: 205px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    .op-chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.14s ease;
+      text-align: left;
+    }
+    .op-chip:hover { border-color: #2563eb; background: #eff6ff; transform: translateY(-1px); }
+    .op-chip.active {
+      border-color: #1d4ed8;
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+    .op-chip.zero-op { opacity: 0.72; background: #fffbeb; border-color: #fde68a; }
+    .op-chip-info { min-width: 0; flex: 1; }
+    .op-chip-name { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .op-chip-meta { font-size: 10.5px; color: #475569; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .op-chip.active .op-chip-meta { color: #dbeafe; }
+    .op-chip-count { background: #dbeafe; color: #1e40af; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
+    .op-chip.zero-op .op-chip-count { background: #fef3c7; color: #92400e; }
+    .op-chip.active .op-chip-count { background: #fff; color: #1e3a8a; }
+
+    .op-detail-panel {
+      display: none;
+      margin-top: 10px;
+      border: 1.5px solid #93c5fd;
+      background: #f0f9ff;
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .op-detail-panel.open { display: block; }
+    .op-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #bfdbfe;
+    }
+    .op-gp-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+    .op-gp-tag {
+      background: #fff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .op-gp-tag:hover { background: #dbeafe; }
+    .mini-table-wrap { max-height: 245px; overflow: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+    .mini-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .mini-table th { position: sticky; top: 0; background: #1e293b; color: #fff; font-size: 11.5px; padding: 6px 8px; text-align: left; z-index: 2; }
+    .mini-table td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; font-size: 12px; }
+    .mini-table tr:hover td { background: #eff6ff; }
 
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    button, .btn {
+    button, .btn, a.btn {
       cursor: pointer;
       border: none;
       border-radius: 7px;
@@ -116,10 +252,11 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      text-decoration: none;
       transition: all 0.15s ease;
     }
-    button:hover { opacity: 0.92; transform: translateY(-1px); }
-    button:active { transform: translateY(0); }
+    button:hover, a.btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    button:active, a.btn:active { transform: translateY(0); }
 
     .btn-primary { background: #1d4ed8; color: #fff; }
     .btn-success { background: #15803d; color: #fff; }
@@ -128,6 +265,8 @@
     .btn-amber { background: #d97706; color: #fff; }
     .btn-dark { background: #334155; color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-mail { background: #0284c7; color: #fff; }
     .btn-outline { background: #fff; color: #1e293b; border: 1px solid #94a3b8; }
 
     .admin-only-el { display: none; }
@@ -164,18 +303,19 @@
 
     .filters {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 9px;
       align-items: end;
     }
     .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
-    .field input, .field select {
+    .field input, .field select, .field textarea {
       width: 100%;
       padding: 6px 9px;
       border: 1px solid var(--border);
       border-radius: 6px;
       font-size: 12.5px;
       background: #fff;
+      font-family: inherit;
     }
 
     .table-wrap {
@@ -186,8 +326,8 @@
       background: #fff;
       position: relative;
     }
-    table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 1320px; }
-    thead th {
+    #gpTable { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 1340px; }
+    #gpTable thead th {
       position: sticky;
       top: 0;
       z-index: 5;
@@ -201,7 +341,7 @@
       border-bottom: 1px solid #334155;
       white-space: nowrap;
     }
-    tbody td {
+    #gpTable tbody td {
       padding: 4px 5px;
       border-bottom: 1px solid #e2e8f0;
       border-right: 1px solid #e2e8f0;
@@ -209,16 +349,40 @@
       font-size: 12.5px;
       background: #fff;
     }
-    tbody tr:nth-child(even) td { background: #f8fafc; }
-    tbody tr:hover td { background: #eff6ff; }
-    tbody tr.row-filled td { background: #f0fdf4; }
-    tbody tr.row-filled:hover td { background: #dcfce7; }
-    tbody tr.row-extra td { background: #f0f9ff; }
-    tbody tr.row-extra td:first-child { border-left: 4px solid #0284c7; }
-    tbody tr.row-extra.row-filled td { background: #ecfdf5; }
+    #gpTable tbody tr:nth-child(even) td { background: #f8fafc; }
+    #gpTable tbody tr:hover td { background: #eff6ff; }
 
-    thead th.action-col { position: sticky; top: 0; right: 0; z-index: 12; background: #1e293b; box-shadow: -3px 0 6px rgba(0,0,0,0.2); }
-    tbody td.action-col { position: sticky; right: 0; z-index: 4; box-shadow: -3px 0 6px rgba(0,0,0,0.08); }
+    /* Pending / Missed Panchayat Red Highlight */
+    #gpTable tbody tr.row-pending td { background: #fef2f2; }
+    #gpTable tbody tr.row-pending:hover td { background: #fee2e2; }
+    #gpTable tbody tr.row-pending td:first-child { border-left: 4px solid #dc2626; }
+    #gpTable tbody tr.row-pending td.gp-name-cell strong { color: #991b1b; }
+    .missed-pill {
+      display: none;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: #dc2626;
+      color: #fff;
+      vertical-align: middle;
+      letter-spacing: 0.2px;
+    }
+    #gpTable tbody tr.row-pending .missed-pill { display: inline-block; }
+
+    #gpTable tbody tr.row-filled td { background: #f0fdf4; }
+    #gpTable tbody tr.row-filled:hover td { background: #dcfce7; }
+    #gpTable tbody tr.row-extra td { background: #f0f9ff; }
+    #gpTable tbody tr.row-extra td:first-child { border-left: 4px solid #0284c7; }
+    #gpTable tbody tr.row-extra.row-pending td { background: #fff1f2; }
+    #gpTable tbody tr.row-extra.row-pending td:first-child { border-left: 4px solid #dc2626; }
+    #gpTable tbody tr.row-extra.row-filled td { background: #ecfdf5; }
+    #gpTable tbody tr.row-locked td { background: #f5f3ff; }
+    #gpTable tbody tr.row-locked td:first-child { border-left: 4px solid #7c3aed; }
+
+    #gpTable thead th.action-col { position: sticky; top: 0; right: 0; z-index: 12; background: #1e293b; box-shadow: -3px 0 6px rgba(0,0,0,0.2); }
+    #gpTable tbody td.action-col { position: sticky; right: 0; z-index: 4; box-shadow: -3px 0 6px rgba(0,0,0,0.08); }
 
     td input, td select {
       width: 100%;
@@ -229,6 +393,7 @@
       background: #fff;
       transition: border-color 0.15s;
     }
+    td input:disabled, td select:disabled { background: #f1f5f9; color: #334155; cursor: not-allowed; opacity: 0.85; }
     td input:focus, td select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.18); }
     td input.invalid { border-color: #dc2626; background: #fef2f2; }
     td input.autofilled-flash, .modal input.autofilled-flash { border-color: #16a34a; background: #dcfce7; }
@@ -278,23 +443,25 @@
     .combo-pop-add { display: flex; gap: 5px; padding: 7px; background: #f8fafc; border-top: 1px solid #cbd5e1; }
     .combo-pop-add input { flex: 1; padding: 5px 7px; border: 1px solid #94a3b8; border-radius: 5px; font-size: 12px; text-transform: uppercase; }
 
-    .badge { display: inline-block; padding: 2px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
     .b-op1 { background: #e0f2fe; color: #0369a1; }
     .b-op2 { background: #ccfbf1; color: #0f766e; }
     .b-admin { background: #ede9fe; color: #6d28d9; }
-    .b-empty { background: #f1f5f9; color: #64748b; }
+    .b-lock { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; margin-top: 2px; }
+    .b-pending-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
     .b-extra { background: #dbeafe; color: #1e40af; font-size: 10px; margin-left: 3px; }
 
     .row-actions { display: flex; gap: 4px; align-items: center; white-space: nowrap; }
     .btn-mini { padding: 4px 7px; font-size: 11px; border-radius: 5px; border: 1px solid #94a3b8; background: #fff; color: #0f172a; font-weight: 700; }
     .btn-mini.add { background: #2563eb; border-color: #1d4ed8; color: #fff; }
     .btn-mini.del { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+    .btn-mini.locked { background: #7c3aed; border-color: #6d28d9; color: #fff; }
 
     .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 12px; max-width: 860px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); padding: 20px; }
+    .modal { background: #fff; border-radius: 12px; max-width: 900px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); padding: 20px; }
     .modal.modal-sm { max-width: 420px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
     .modal-header h2 { margin: 0; font-size: 17px; }
@@ -316,6 +483,11 @@
     .pass-error { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 7px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 600; margin-top: 8px; display: none; }
     .ok-box { display:none; background:#f0fdf4; border:1px solid #86efac; padding:9px 11px; border-radius:8px; margin-top:8px; font-size:12.5px; }
 
+    .bulk-gp-list { max-height: 260px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 5px; background: #fff; }
+    .bulk-gp-item { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 12px; cursor: pointer; background: #f8fafc; }
+    .bulk-gp-item.is-pend { background: #fef2f2; border-color: #fecaca; }
+    .bulk-gp-item input { width: auto; cursor: pointer; }
+
     .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 400; box-shadow: 0 8px 24px rgba(0,0,0,0.25); display: none; }
 
     .print-only-header { display: none; }
@@ -329,9 +501,11 @@
       .container { max-width: 100%; margin: 0; padding: 0; }
       .card { border: none; box-shadow: none; padding: 0; margin: 0; }
       .table-wrap { max-height: none; overflow: visible; border: none; }
-      table { min-width: 100%; font-size: 9px; border-collapse: collapse; }
-      thead th { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #000; padding: 3px; position: static; font-size: 8.5px; }
-      tbody td { border: 1px solid #444; padding: 2.5px 3px; background: #fff !important; }
+      #gpTable { min-width: 100%; font-size: 9px; border-collapse: collapse; }
+      #gpTable thead th { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #000; padding: 3px; position: static; font-size: 8.5px; }
+      #gpTable tbody td { border: 1px solid #444; padding: 2.5px 3px; background: #fff !important; color: #000 !important; }
+      #gpTable tbody tr.row-pending td:first-child { border-left: 1px solid #444; }
+      #gpTable tbody tr.row-pending td.gp-name-cell strong { color: #000 !important; }
       td input, td select, .dd-btn, .action-col, .meta-col, .b-extra { display: none !important; }
       .print-val { display: inline !important; }
     }
@@ -340,6 +514,7 @@
 <body>
 
   <datalist id="blockDatalist"></datalist>
+  <datalist id="recentEmailsList"></datalist>
 
   <!-- Shared Floating Searchable Dropdown Popover -->
   <div class="combo-popover no-print" id="comboPopover">
@@ -383,38 +558,84 @@
     </div>
 
     <div class="info-banner no-print" id="workflowBanner">
-      <strong>स्मार्ट ऑटो-फिल निर्देश:</strong>
+      <strong>स्मार्ट टिप्स:</strong>
       <span id="workflowText">
-        आप अभी <b>Operator 1</b> मोड में हैं। <b>STATION ID</b> चुनते या डालते ही <b>OPERATOR NAME, OPERATOR ID, MOBILE NO.</b> व <b>KENDRA LOCATION</b> ऑटो-फिल होंगे। किसी पंचायत में दूसरा ऑपरेटर जोड़ने के लिए दाहिनी तरफ़ <b>➕ Add</b> दबाएं।
+        <b>लाल रंग</b> की पंक्तियाँ छूटी हुई पंचायतें हैं। टेबल में <b>Enter / Up-Down Arrow</b> से अगली-पिछली पंक्ति में जाएँ, <b>Ctrl+S</b> से सेव करें। <b>⚡ Bulk Assign</b> से एक साथ कई पंचायतें भरें।
       </span>
     </div>
 
     <!-- Live Stats -->
     <div class="stats-grid no-print">
-      <div class="stat-box">
+      <div class="stat-box clickable" onclick="quickFilterStatus('ALL')" title="सभी पंचायतें देखने के लिए क्लिक करें">
         <div class="stat-title">कुल ग्राम पंचायत</div>
         <div class="stat-val" id="statTotal">471</div>
         <div class="stat-sub" id="statTotalRows">कुल पंक्तियाँ: 471</div>
       </div>
-      <div class="stat-box green">
+      <div class="stat-box green clickable" onclick="quickFilterStatus('FILLED')" title="भरी हुई पंचायतें देखने के लिए क्लिक करें">
         <div class="stat-title">भरी हुई पंचायतें (Completed)</div>
         <div class="stat-val" id="statFilled">0</div>
-        <div class="stat-sub" id="statPercent">0% पूर्ण | कुल ऑपरेटर एंट्री: 0</div>
+        <div class="stat-sub" id="statPercent">0% पूर्ण | कुल एंट्री: 0</div>
       </div>
-      <div class="stat-box amber">
-        <div class="stat-title">शेष पंचायतें (Pending)</div>
+      <div class="stat-box amber clickable" onclick="openPendingModal()" title="खाली / छूटी हुई पंचायतों की सूची देखने के लिए क्लिक करें">
+        <div class="stat-title">⚠️ शेष / छूटी पंचायतें (Pending)</div>
         <div class="stat-val" id="statPending">471</div>
-        <div class="stat-sub">एंट्री बाकी है</div>
+        <div class="stat-sub"><span class="stat-link-hint">👆 क्लिक कर सूची देखें</span></div>
+      </div>
+      <div class="stat-box sky clickable" onclick="toggleOperatorDashboard(true)" title="ऑपरेटर-वार डैशबोर्ड देखने के लिए क्लिक करें">
+        <div class="stat-title">🧑‍💻 सक्रिय आधार ऑपरेटर</div>
+        <div class="stat-val" id="statOperators">0</div>
+        <div class="stat-sub"><span class="stat-link-hint">👆 क्लिक कर पंचायत सूची देखें</span></div>
+      </div>
+      <div class="stat-box orange clickable" onclick="quickFilterDist('FAR')" title="10+ KM दूर वाली पंचायतें देखें (कैंप प्लानिंग)">
+        <div class="stat-title">🏕️ दूरदराज (10+ KM)</div>
+        <div class="stat-val" id="statDistFar">0</div>
+        <div class="stat-sub" id="statDistZero">0 KM (केंद्र यहीं): 0</div>
       </div>
       <div class="stat-box purple">
         <div class="stat-title">PVTG ग्राम पंचायत (YES)</div>
         <div class="stat-val" id="statPvtg">0</div>
-        <div class="stat-sub" id="statPvtgNo">NO: 0</div>
+        <div class="stat-sub" id="statPvtgNo">NO: 0 | 🔒 लॉक: 0</div>
       </div>
       <div class="stat-box teal">
         <div class="stat-title">एंट्री सोर्स (ऑपरेटर अनुसार)</div>
-        <div class="stat-val" style="font-size:14px; line-height:1.4;" id="statSources">Op1: 0 | Op2: 0 | Adm: 0</div>
+        <div class="stat-val" style="font-size:13.5px; line-height:1.4;" id="statSources">Op1: 0 | Op2: 0 | Adm: 0</div>
         <div class="stat-sub">लाइव मर्ज ट्रैकिंग</div>
+      </div>
+    </div>
+
+    <!-- Block-wise Progress Bar Dashboard -->
+    <div class="card no-print" id="blockProgressCard">
+      <div class="op-dash-head" style="margin-bottom:6px;">
+        <div class="op-dash-title">
+          <span>📊 ब्लॉक-वार प्रगति डैशबोर्ड (Block-wise Progress)</span>
+          <span style="font-size:11.5px; font-weight:500; color:#475569;">(किसी ब्लॉक पर क्लिक कर उसकी पंचायतें देखें)</span>
+        </div>
+        <button class="btn-outline" style="padding:3px 9px; font-size:11.5px;" id="blkProgToggleBtn" onclick="toggleBlockProgress()">▲ छुपाएं</button>
+      </div>
+      <div class="block-prog-grid" id="blockProgressGrid"></div>
+    </div>
+
+    <!-- Operator-wise Dashboard -->
+    <div class="card no-print" id="operatorDashboardCard">
+      <div class="op-dash-head">
+        <div class="op-dash-title">
+          <span>🧑‍💻 ऑपरेटर-वार डैशबोर्ड (Operator-wise Dashboard)</span>
+          <span class="badge b-op1" id="opDashBadge">0 सक्रिय ऑपरेटर</span>
+        </div>
+        <div class="op-dash-controls">
+          <input type="text" id="opDashSearch" class="upper-input" placeholder="🔍 ऑपरेटर नाम / Station ID / मोबाइल..." oninput="forceUpperCase(this); renderOperatorDashboard()" style="width:220px;" />
+          <select id="opDashBlockFilter" onchange="renderOperatorDashboard()"></select>
+          <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; cursor:pointer;">
+            <input type="checkbox" id="opDashShowZero" onchange="renderOperatorDashboard()" />
+            0 पंचायत वाले भी दिखाएं
+          </label>
+          <button class="btn-outline" style="padding:4px 9px; font-size:11.5px;" id="opDashToggleBtn" onclick="toggleOperatorDashboard()">▲ छुपाएं</button>
+        </div>
+      </div>
+
+      <div id="opDashBody">
+        <div class="op-chips-grid" id="opChipsGrid"></div>
+        <div class="op-detail-panel" id="opDetailPanel"></div>
       </div>
     </div>
 
@@ -422,20 +643,25 @@
     <div class="card no-print">
       <div class="toolbar">
         <div class="btn-group">
-          <button class="btn-primary" onclick="pullFromCloud(true)">🔄 लाइव सिंक (Sync Now)</button>
-          <button class="btn-outline" onclick="downloadBackup()">💾 Backup (.json)</button>
-          <button class="btn-purple" onclick="openRestoreModal()">📥 Restore / Merge</button>
+          <button class="btn-primary" onclick="pullFromCloud(true)">🔄 लाइव सिंक</button>
+          <button class="btn-danger" onclick="openPendingModal()">⚠️ छूटी पंचायतें (<span id="btnPendingCount">471</span>)</button>
+          <button class="btn-amber" onclick="openBulkAssignModal()">⚡ Bulk Assign</button>
+          <button class="btn-outline" onclick="openErrorCheckModal()">🛡️ Error Check (<span id="btnErrCount">0</span>)</button>
+          <button class="btn-mail" onclick="openEmailModal('SUMMARY')">📧 Email रिपोर्ट</button>
+          <button class="btn-outline" onclick="openActivityLogModal()">📜 Log</button>
+          <button class="btn-outline" onclick="downloadBackup()">💾 Backup</button>
+          <button class="btn-purple" onclick="openRestoreModal()">📥 Restore</button>
           <!-- Admin Only Buttons -->
-          <button class="btn-teal admin-only-el" id="btnExcelImport" onclick="openExcelImportModal()">📥 Excel Import (.xlsx/.csv)</button>
-          <button class="btn-amber admin-only-el" id="btnGpManager" onclick="openGpManagerModal()">🏘️ पंचायत / ब्लॉक मैनेजर</button>
-          <button class="btn-outline admin-only-el" id="btnListManager" onclick="openListManagerModal('stationId')">📋 ड्रॉपडाउन / नया ऑपरेटर मैनेजर</button>
-          <button class="btn-dark admin-only-el" id="btnCloudSetup" onclick="openCloudSetupModal()">☁️ Google Sheet सेटअप</button>
+          <button class="btn-teal admin-only-el" id="btnExcelImport" onclick="openExcelImportModal()">📥 Excel Import</button>
+          <button class="btn-amber admin-only-el" id="btnGpManager" onclick="openGpManagerModal()">🏘️ पंचायत मैनेजर</button>
+          <button class="btn-outline admin-only-el" id="btnListManager" onclick="openListManagerModal('stationId')">📋 ड्रॉपडाउन मैनेजर</button>
+          <button class="btn-dark admin-only-el" id="btnCloudSetup" onclick="openCloudSetupModal()">☁️ Google Sheet</button>
           <button class="btn-outline" onclick="openSnapshotModal()">🕒 हिस्ट्री (<span id="snapCount">0</span>)</button>
         </div>
         <div class="btn-group">
-          <button class="btn-success" onclick="exportExcel()">📊 Excel निकालें (.xlsx)</button>
-          <button class="btn-danger" onclick="exportPDF()">📄 PDF डाउनलोड करें</button>
-          <button class="btn-dark" onclick="printTable()">🖨️ प्रिंट करें</button>
+          <button class="btn-success" onclick="exportExcel()">📊 Excel (.xlsx)</button>
+          <button class="btn-danger" onclick="exportPDF()">📄 Summary PDF</button>
+          <button class="btn-dark" onclick="printTable()">🖨️ प्रिंट</button>
         </div>
       </div>
 
@@ -454,6 +680,7 @@
         </div>
         <div class="btn-group">
           <button class="btn-outline" style="padding:5px 10px; font-size:12px;" onclick="createSnapshot(true)">⚡ स्नैपशॉट लें</button>
+          <button class="btn-outline admin-only-el" style="padding:5px 10px; font-size:12px; color:#6d28d9; border-color:#c4b5fd;" onclick="lockAllFilledRows()">🔒 सभी भरी पंक्तियाँ लॉक करें</button>
           <button class="btn-outline admin-only-el" style="padding:5px 10px; font-size:12px; color:#b91c1c; border-color:#fca5a5;" onclick="clearCurrentRoleData()">🗑️ डेटा रीसेट</button>
         </div>
       </div>
@@ -464,22 +691,33 @@
       <div class="filters">
         <div class="field">
           <label>खोजें (पंचायत / कोड / ऑपरेटर / Station ID / मोबाइल)</label>
-          <input type="text" id="searchInput" placeholder="नाम, Station ID या कोड लिखकर खोजें..." oninput="resetPageAndRender()" />
+          <input type="text" id="searchInput" placeholder="नाम, Station ID या कोड..." oninput="resetPageAndRender()" />
         </div>
         <div class="field">
           <label>ब्लॉक (Block)</label>
-          <select id="blockFilter" onchange="resetPageAndRender()"></select>
+          <select id="blockFilter" onchange="resetPageAndRender(); renderBlockProgress()"></select>
         </div>
         <div class="field">
           <label>एंट्री स्टेटस</label>
           <select id="statusFilter" onchange="resetPageAndRender()">
             <option value="ALL">सभी पंक्तियाँ</option>
             <option value="FILLED">केवल भरी हुई (Filled)</option>
-            <option value="PENDING">केवल खाली (Pending)</option>
+            <option value="PENDING">केवल खाली / छूटी हुई (Pending - Red)</option>
             <option value="MULTI">केवल मल्टी-ऑपरेटर पंचायतें (1 से अधिक)</option>
+            <option value="LOCKED">केवल लॉक की हुई (Locked)</option>
             <option value="op1">Operator 1 द्वारा भरी</option>
             <option value="op2">Operator 2 द्वारा भरी</option>
             <option value="admin">Admin द्वारा भरी</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>दूरी (Distance Camp Filter)</label>
+          <select id="distFilter" onchange="resetPageAndRender()">
+            <option value="ALL">सभी दूरियाँ</option>
+            <option value="ZERO">0 KM (केंद्र यहीं है)</option>
+            <option value="NEAR">1 से 10 KM</option>
+            <option value="FAR">10+ KM (दूरदराज / कैंप आवश्यक)</option>
+            <option value="EMPTY">दूरी खाली (भरी पंक्तियों में)</option>
           </select>
         </div>
         <div class="field">
@@ -518,7 +756,7 @@
               <th style="width:48px;">S.No.</th>
               <th style="width:74px;">Block</th>
               <th style="width:72px;">LGD Code</th>
-              <th style="width:140px;">Gram Panchayat</th>
+              <th style="width:165px;">Gram Panchayat</th>
               <th style="width:80px;">PVTG</th>
               <th style="width:185px;">AADHAAR OPERATOR NAME</th>
               <th style="width:118px;">STATION ID</th>
@@ -526,11 +764,13 @@
               <th style="width:125px;">MOBILE NO.</th>
               <th style="width:195px;">KENDRA LOCATION</th>
               <th style="width:72px;">DIST (KM)</th>
-              <th class="meta-col no-print" style="width:62px;">By</th>
-              <th class="action-col no-print" style="width:112px;">Add / Form</th>
+              <th class="meta-col no-print" style="width:94px;">Status / By</th>
+              <th class="action-col no-print" style="width:132px;">Add / Form / Lock</th>
             </tr>
           </thead>
-          <tbody id="tableBody"></tbody>
+          <tbody id="tableBody">
+            <tr><td colspan="13" style="text-align:center; padding:22px; color:#b91c1c; font-weight:700;">⏳ लिस्ट लोड हो रही है... (यदि यही संदेश दिखे तो सुनिश्चित करें कि Part 2 ठीक से पेस्ट किया गया है)</td></tr>
+          </tbody>
         </table>
       </div>
 
@@ -540,6 +780,267 @@
           <button class="btn-outline" onclick="changePage(-1)">⬅️ पिछला पेज</button>
           <button class="btn-outline" onclick="changePage(1)">अगला पेज ➡️</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending / Missed Panchayats Modal -->
+  <div class="modal-backdrop no-print" id="pendingModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚠️ खाली / छूटी हुई ग्राम पंचायतों की सूची (<span id="pendingModalCount">0</span>)</h2>
+        <button class="close-btn" onclick="closeModal('pendingModal')">✖ बंद करें</button>
+      </div>
+      <div class="info-banner" style="background:#fef2f2; border-color:#fecaca; color:#991b1b;">
+        नीचे वे सभी ग्राम पंचायतें हैं जिनमें अभी तक कोई डेटा नहीं भरा गया है। किसी भी पंचायत के आगे <b>📝 डेटा भरें</b> दबाएं या <b>📧 Email भेजें</b>।
+      </div>
+      <div class="btn-group" style="margin-bottom:10px;">
+        <input type="text" id="pendingSearchInput" placeholder="🔍 Block, LGD Code या Gram Panchayat खोजें..." style="flex:1; min-width:170px; padding:6px 9px; border:1px solid #cbd5e1; border-radius:6px;" oninput="renderPendingModalList()" />
+        <select id="pendingBlockFilter" style="padding:6px 9px; border:1px solid #cbd5e1; border-radius:6px;" onchange="renderPendingModalList()"></select>
+        <button class="btn-danger" onclick="applyPendingFilterToMainTable()">🔍 मुख्य टेबल में दिखाएं</button>
+        <button class="btn-mail" onclick="closeModal('pendingModal'); openEmailModal('PENDING')">📧 Email भेजें</button>
+        <button class="btn-success" onclick="exportPendingExcel()">📊 Pending Excel</button>
+      </div>
+      <div class="mini-table-wrap" style="max-height:55vh;">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th style="width:55px;">S.No.</th>
+              <th style="width:110px;">Block</th>
+              <th style="width:95px;">LGD Code</th>
+              <th>Gram Panchayat</th>
+              <th style="width:130px;">Status</th>
+              <th style="width:120px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="pendingModalTableBody"></tbody>
+        </table>
+      </div>
+      <div class="btn-group" style="margin-top:12px; justify-content:flex-end;">
+        <button class="btn-dark" onclick="closeModal('pendingModal')">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Assign Modal -->
+  <div class="modal-backdrop no-print" id="bulkAssignModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚡ Bulk Assign — एक साथ कई पंचायतों में ऑपरेटर भरें</h2>
+        <button class="close-btn" onclick="closeModal('bulkAssignModal')">✖ बंद करें</button>
+      </div>
+      <div class="sub-box">
+        <h4>1. ऑपरेटर व केंद्र विवरण चुनें (STATION ID चुनते ही ऑटो-फिल)</h4>
+        <div class="filters" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+          <div class="field">
+            <label>STATION ID *</label>
+            <div class="combo-wrap">
+              <input type="text" id="ba_stationId" class="upper-input" oninput="forceUpperCase(this); autoFillBulkByStationId(false)" onchange="autoFillBulkByStationId(true)" placeholder="STATION ID" />
+              <button type="button" class="dd-btn" onclick="openComboPopover(this, 'stationId', 'bulk')">▾</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>AADHAAR OPERATOR NAME</label>
+            <div class="combo-wrap">
+              <input type="text" id="ba_operator" class="upper-input" oninput="forceUpperCase(this)" placeholder="ऑपरेटर नाम" />
+              <button type="button" class="dd-btn" onclick="openComboPopover(this, 'operator', 'bulk')">▾</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>OPERATOR ID</label>
+            <div class="combo-wrap">
+              <input type="text" id="ba_operatorId" class="upper-input" oninput="forceUpperCase(this)" placeholder="OPERATOR ID" />
+              <button type="button" class="dd-btn" onclick="openComboPopover(this, 'operatorId', 'bulk')">▾</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>MOBILE NO.</label>
+            <div class="combo-wrap">
+              <input type="text" id="ba_mobile" class="upper-input" maxlength="10" oninput="forceUpperCase(this)" placeholder="10 अंक" />
+              <button type="button" class="dd-btn" onclick="openComboPopover(this, 'mobile', 'bulk')">▾</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>KENDRA LOCATION</label>
+            <div class="combo-wrap">
+              <input type="text" id="ba_location" class="upper-input" oninput="forceUpperCase(this)" placeholder="लोकेशन" />
+              <button type="button" class="dd-btn" onclick="openComboPopover(this, 'location', 'bulk')">▾</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>PVTG (वैकल्पिक)</label>
+            <select id="ba_pvtg">
+              <option value="">-- न बदलें --</option>
+              <option value="YES">YES</option>
+              <option value="NO">NO</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>DISTANCE KM (वैकल्पिक)</label>
+            <input type="text" id="ba_distance" class="upper-input" oninput="forceUpperCase(this)" placeholder="जैसे: 5" />
+          </div>
+          <div class="field">
+            <label>लागू करने का तरीका</label>
+            <select id="ba_mode">
+              <option value="ONLY_EMPTY">केवल खाली पंचायतें भरें</option>
+              <option value="OVERWRITE">चुनी हुई सभी अपडेट करें</option>
+              <option value="ADD_EXTRA">भरी हो तो अतिरिक्त ऑपरेटर जोड़ें</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <h4>2. पंचायतें चुनें (<span id="baSelectedCount">0</span> चुनी गईं)</h4>
+        <div class="btn-group" style="margin-bottom:8px;">
+          <input type="text" id="baSearch" placeholder="🔍 पंचायत या कोड खोजें..." style="flex:1; min-width:160px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px;" oninput="renderBulkGpList()" />
+          <select id="baBlockFilter" style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px;" onchange="renderBulkGpList()"></select>
+          <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; cursor:pointer;">
+            <input type="checkbox" id="baOnlyPending" checked onchange="renderBulkGpList()" /> केवल खाली (Pending)
+          </label>
+          <button class="btn-outline" style="padding:4px 8px; font-size:11.5px;" onclick="bulkToggleVisible(true)">☑️ सभी चुनें</button>
+          <button class="btn-outline" style="padding:4px 8px; font-size:11.5px;" onclick="bulkToggleVisible(false)">⬜ सब हटाएं</button>
+        </div>
+        <div class="bulk-gp-list" id="bulkGpList"></div>
+      </div>
+
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button class="btn-outline" onclick="closeModal('bulkAssignModal')">बंद करें</button>
+        <button class="btn-amber" onclick="applyBulkAssign()">⚡ चुनी हुई पंचायतों पर लागू करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Checker Modal -->
+  <div class="modal-backdrop no-print" id="errorCheckModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🛡️ डेटा त्रुटि जांच (Smart Error Checker) — <span id="errTotalBadge">0</span> मुद्दे</h2>
+        <button class="close-btn" onclick="closeModal('errorCheckModal')">✖ बंद करें</button>
+      </div>
+      <div class="btn-group" style="margin-bottom:10px;">
+        <select id="errTypeFilter" style="padding:6px 9px; border:1px solid #cbd5e1; border-radius:6px;" onchange="renderErrorCheckList()">
+          <option value="ALL">सभी त्रुटियाँ</option>
+          <option value="MOBILE">गलत/अधूरा मोबाइल (10 अंक नहीं)</option>
+          <option value="DUPLICATE">एक ही GP में डुप्लिकेट ऑपरेटर</option>
+          <option value="DISTANCE">दूरी (Distance) खाली</option>
+          <option value="PVTG">PVTG खाली</option>
+          <option value="INCOMPLETE">अधूरा ऑपरेटर/स्टेशन विवरण</option>
+        </select>
+        <button class="btn-success" onclick="exportErrorsExcel()">📊 Error Excel</button>
+      </div>
+      <div class="mini-table-wrap" style="max-height:55vh;">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th style="width:45px;">#</th>
+              <th style="width:95px;">Block</th>
+              <th style="width:165px;">Gram Panchayat</th>
+              <th style="width:155px;">त्रुटि का प्रकार</th>
+              <th>विवरण</th>
+              <th style="width:95px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="errorCheckTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Sending Modal -->
+  <div class="modal-backdrop no-print" id="emailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📧 Email रिपोर्ट भेजें (Send Email Report)</h2>
+        <button class="close-btn" onclick="closeModal('emailModal')">✖ बंद करें</button>
+      </div>
+      <div class="info-banner">
+        आप यहाँ से <b>Gmail Web</b>, अपने <b>Default Email App</b> या (यदि Google Sheet सेट है तो) <b>Cloud Auto-Email</b> द्वारा तुरंत रिपोर्ट भेज सकते हैं।
+      </div>
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div class="field">
+          <label>1. प्राप्तकर्ता Email (To):</label>
+          <input type="email" id="em_to" list="recentEmailsList" placeholder="example@gmail.com" />
+        </div>
+        <div class="field">
+          <label>2. रिपोर्ट चुनें:</label>
+          <select id="em_type" onchange="onEmailTypeChange()">
+            <option value="SUMMARY">📊 समग्र एवं ब्लॉक-वार प्रगति रिपोर्ट (Summary)</option>
+            <option value="PENDING">⚠️ खाली / छूटी हुई पंचायतों की सूची (Pending)</option>
+            <option value="OPERATOR_SUMMARY">🧑‍💻 ऑपरेटर-वार पंचायत गिनती रिपोर्ट</option>
+            <option value="SINGLE_OPERATOR">👤 किसी एक ऑपरेटर की पंचायतें</option>
+            <option value="FILTERED">🔍 वर्तमान टेबल फिल्टर की पंक्तियाँ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="em_opWrap" style="display:none; margin-bottom:10px;">
+        <label>ऑपरेटर चुनें:</label>
+        <select id="em_opSelect" onchange="buildEmailContent()"></select>
+      </div>
+
+      <div class="field" id="em_blkWrap" style="display:none; margin-bottom:10px;">
+        <label>ब्लॉक फिल्टर:</label>
+        <select id="em_blkSelect" onchange="buildEmailContent()"></select>
+      </div>
+
+      <div class="field" style="margin-bottom:10px;">
+        <label>विषय (Subject):</label>
+        <input type="text" id="em_subject" />
+      </div>
+
+      <div class="field" style="margin-bottom:12px;">
+        <label>ईमेल संदेश (Body — आप इसे एडिट कर सकते हैं):</label>
+        <textarea id="em_body" rows="10" style="font-family:monospace; font-size:12px;"></textarea>
+      </div>
+
+      <div id="em_statusBox" class="ok-box" style="margin-bottom:10px;"></div>
+
+      <div class="btn-group" style="justify-content:space-between;">
+        <div class="btn-group">
+          <button class="btn-outline" onclick="copyEmailContent()">📋 टेक्स्ट कॉपी करें</button>
+          <button class="btn-success" onclick="exportExcel()">📊 Excel साथ अटैच हेतु निकालें</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn-mail" onclick="sendEmailViaGmailWeb()">🌐 Gmail Web में खोलें</button>
+          <button class="btn-primary" onclick="sendEmailViaMailto()">✉️ Email App से भेजें</button>
+          <button class="btn-purple" onclick="sendEmailViaCloud()">☁️ Auto-Email भेजें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity Log Modal -->
+  <div class="modal-backdrop no-print" id="activityLogModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📜 गतिविधि लॉग (Activity Log — किसने कब क्या बदला)</h2>
+        <button class="close-btn" onclick="closeModal('activityLogModal')">✖ बंद करें</button>
+      </div>
+      <div class="btn-group" style="margin-bottom:10px;">
+        <input type="text" id="logSearch" placeholder="🔍 पंचायत, यूज़र या विवरण खोजें..." style="flex:1; min-width:170px; padding:6px 9px; border:1px solid #cbd5e1; border-radius:6px;" oninput="renderActivityLogList()" />
+        <select id="logRoleFilter" style="padding:6px 9px; border:1px solid #cbd5e1; border-radius:6px;" onchange="renderActivityLogList()">
+          <option value="ALL">सभी रोल</option>
+          <option value="op1">Operator 1</option>
+          <option value="op2">Operator 2</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button class="btn-success" onclick="exportActivityLogExcel()">📊 Log Excel</button>
+        <button class="btn-outline admin-only-el" style="color:#b91c1c; border-color:#fca5a5;" onclick="clearActivityLog()">🗑️ लॉग साफ़ करें</button>
+      </div>
+      <div class="mini-table-wrap" style="max-height:55vh;">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th style="width:140px;">समय</th>
+              <th style="width:95px;">रोल / नाम</th>
+              <th style="width:105px;">कार्य</th>
+              <th style="width:155px;">ग्राम पंचायत</th>
+              <th>विवरण</th>
+            </tr>
+          </thead>
+          <tbody id="activityLogTableBody"></tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -577,7 +1078,7 @@
         <button class="close-btn" onclick="closeModal('cloudSetupModal')">✖ बंद करें</button>
       </div>
       <div class="info-banner">
-        अपनी Google Apps Script का Web App URL को <code>index.html</code> में ऊपर <code>DEFAULT_CLOUD_URL</code> में पेस्ट करें ताकि हर कोई बिना कुछ सेट किए सीधे लाइव जुड़ जाए।
+        अपनी Google Apps Script का Web App URL को <code>index.html</code> में <code>DEFAULT_CLOUD_URL</code> में पेस्ट करें। Auto-Email के लिए Apps Script में <code>MailApp.sendEmail</code> सपोर्ट जोड़ सकते हैं।
       </div>
       <div class="field" style="margin-bottom:12px;">
         <label>Google Apps Script Web App URL:</label>
@@ -598,11 +1099,12 @@
       <div class="modal-header">
         <h2 id="formModalTitle">ग्राम पंचायत फॉर्म एंट्री</h2>
         <div class="btn-group">
-          <button class="btn-outline admin-only-el" id="btnEditGpInModal" style="padding:5px 9px; font-size:12px;" onclick="editGpFromFormModal()">✏️ GP / Block / Code बदलें</button>
+          <button class="btn-outline admin-only-el" id="btnEditGpInModal" style="padding:5px 9px; font-size:12px;" onclick="editGpFromFormModal()">✏️ GP / Block बदलें</button>
           <button class="close-btn" onclick="closeModal('formModal')">✖ बंद करें</button>
         </div>
       </div>
-      <div id="formModalMeta" style="font-size:12px; color:#475569; margin-bottom:12px;"></div>
+      <div id="formModalMeta" style="font-size:12px; color:#475569; margin-bottom:10px;"></div>
+      <div id="formModalLockNotice" class="pass-error" style="display:none; margin-bottom:10px;">🔒 यह पंक्ति Admin द्वारा लॉक की गई है — केवल Admin ही इसमें बदलाव कर सकते हैं।</div>
       <div class="form-grid">
         <div class="field">
           <label>PVTG GRAM PANCHAYAT YES/NO</label>
@@ -655,11 +1157,11 @@
       <div class="btn-group" style="margin-top:16px; justify-content:space-between;">
         <div class="btn-group">
           <button class="btn-outline" onclick="saveModalAndNext(-1)">⬅️ पिछली पंक्ति</button>
-          <button class="btn-amber" onclick="saveModalAndAddOperator()">➕ इसी GP में नया ऑपरेटर जोड़ें</button>
+          <button class="btn-amber" id="m_btnAddOp" onclick="saveModalAndAddOperator()">➕ इसी GP में नया ऑपरेटर जोड़ें</button>
         </div>
         <div class="btn-group">
-          <button class="btn-success" onclick="saveModalForm(true)">✅ सेव करें</button>
-          <button class="btn-primary" onclick="saveModalAndNext(1)">सेव व अगली ➡️</button>
+          <button class="btn-success" id="m_btnSave" onclick="saveModalForm(true)">✅ सेव करें</button>
+          <button class="btn-primary" id="m_btnSaveNext" onclick="saveModalAndNext(1)">सेव व अगली ➡️</button>
         </div>
       </div>
     </div>
@@ -762,7 +1264,6 @@
         <button class="tab-btn" id="tab_location" onclick="switchManagerTab('location')">Kendra Location</button>
       </div>
 
-      <!-- Excel Import & Export inside Dropdown List Manager (No Duplicates!) -->
       <div class="sub-box" style="background:#f0fdf4; border-color:#86efac;">
         <h4>📊 Excel से ड्रॉपडाउन लिस्ट इम्पोर्ट / एक्सपोर्ट करें (बिना डुप्लिकेट एंट्री)</h4>
         <div style="font-size:11.5px; color:#166534; margin-bottom:7px;">
@@ -780,7 +1281,6 @@
         <div id="mgrExcelResult" class="ok-box"></div>
       </div>
 
-      <!-- Full Station Master Manual Add/Edit Box -->
       <div class="sub-box" id="stationMasterBox">
         <h4 id="smBoxTitle">➕ नया Station ID व ऑपरेटर विवरण जोड़ें (चुनते ही ऑटो-फिल होगा)</h4>
         <div class="filters" style="grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));">
@@ -856,15 +1356,10 @@
   <div class="toast" id="toast"></div>
 
 <script>
-// =========================================================================
-// ★ Google Apps Script Web App URL (यदि Live Sync उपयोग कर रहे हैं तो "" के बीच डालें) ★
 const DEFAULT_CLOUD_URL = "";
-// =========================================================================
-
 const ADMIN_PASSCODE = "758733";
 
 const DEFAULT_GPS = [
-  // Kawardha (105)
   [1,"Kawardha","263972","Amalidih"],[2,"Kawardha","126515","Badradih"],[3,"Kawardha","126516","Baharmuda"],
   [4,"Kawardha","126517","Bamhani"],[5,"Kawardha","126518","Bandaura"],[6,"Kawardha","126519","Bano"],
   [7,"Kawardha","263988","Bano Da"],[8,"Kawardha","126520","Barbaspur"],[9,"Kawardha","126521","Bardi"],
@@ -901,7 +1396,6 @@ const DEFAULT_GPS = [
   [100,"Kawardha","126593","Sonbarsa"],[101,"Kawardha","126594","Sonpuri Guda"],[102,"Kawardha","126595","Sonpuri Rani"],
   [103,"Kawardha","126596","Sukhatal"],[104,"Kawardha","295693","Surajpura"],[105,"Kawardha","126597","Tamrua"],
 
-  // Bodla (125)
   [1,"Bodla","126417","Aamanara"],[2,"Bodla","264108","Achanakpur"],[3,"Bodla","264105","Andhrikachhar"],
   [4,"Bodla","302457","Baanki"],[5,"Bodla","126418","Badhdho"],[6,"Bodla","126419","Baghara"],
   [7,"Bodla","126420","Baghutola"],[8,"Bodla","126421","Bahluchunwa"],[9,"Bodla","126422","Bahnakhodra"],
@@ -945,7 +1439,6 @@ const DEFAULT_GPS = [
   [121,"Bodla","126512","Taregaonjungle"],[122,"Bodla","126511","Taregaon (Maidan)"],[123,"Bodla","264125","Taro"],
   [124,"Bodla","126513","Titri"],[125,"Bodla","126514","Usarwahi"],
 
-  // Pandariya (143)
   [1,"Pandariya","126598","Agarpani"],[2,"Pandariya","126599","Amaldiha"],[3,"Pandariya","126600","Amaniya"],
   [4,"Pandariya","126601","Amarpur"],[5,"Pandariya","263800","Amlimalgi"],[6,"Pandariya","126602","Andhiyarkhoh"],
   [7,"Pandariya","126603","Antriakhurd"],[8,"Pandariya","257796","Badana"],[9,"Pandariya","126604","Badhamuda"],
@@ -995,7 +1488,6 @@ const DEFAULT_GPS = [
   [139,"Pandariya","126710","Sukligovind"],[140,"Pandariya","126711","Surajpurakala"],[141,"Pandariya","126712","Teliyapani (Laidera)"],
   [142,"Pandariya","263790","Udaka"],[143,"Pandariya","263789","Vicharpur"],
 
-  // S.Lohara (98)
   [1,"S.Lohara","263813","Achanakpur"],[2,"S.Lohara","263807","Amgaon"],[3,"S.Lohara","126714","Babai"],
   [4,"S.Lohara","126715","Bachedi"],[5,"S.Lohara","263805","Badauda Khurd"],[6,"S.Lohara","126716","Badodakala"],
   [7,"S.Lohara","126717","Bagdai"],[8,"S.Lohara","126718","Bami"],[9,"S.Lohara","126719","Bandhatola"],
@@ -1137,24 +1629,43 @@ const LIST_LABELS = {
   location: "KENDRA LOCATION"
 };
 const ALL_LIST_KEYS = ["stationId", "operator", "operatorId", "mobile", "location"];
+</script>
+यहाँ **PART 2** है। इसे **Part 1** के `</script>` के ठीक नीचे पेस्ट करें और `index.html` फाइल को सेव करके ब्राउज़र में खोलें (या पेज को **Refresh / Ctrl+F5** करें):
 
+### 📦 PART 2 (इसे Part 1 के ठीक नीचे पेस्ट करें)
+
+```html
+<script>
 const APP_PREFIX = "gp_aadhaar_live_v1";
 const ROLE_CONFIG = {
   op1: { label: "OPERATOR 1", cls: "role-op1", subtitle: "मोड: Operator 1 — लाइव सिंक + Station ID ऑटो-फिल" },
   op2: { label: "OPERATOR 2", cls: "role-op2", subtitle: "मोड: Operator 2 — लाइव सिंक + Station ID ऑटो-फिल" },
-  admin: { label: "ADMIN (MASTER)", cls: "role-admin", subtitle: "मोड: Admin Master — लाइव सिंक, Excel Import, पंचायत/ड्रॉपडाउन मैनेजर व रिपोर्ट" }
+  admin: { label: "ADMIN (MASTER)", cls: "role-admin", subtitle: "मोड: Admin Master — लाइव सिंक, Row Lock, Bulk Assign व रिपोर्ट" }
 };
 
-let activeRole = localStorage.getItem(`${APP_PREFIX}_last_role`) || "op1";
-if (activeRole === "admin" && sessionStorage.getItem(`${APP_PREFIX}_admin_unlocked`) !== "1") {
-  activeRole = "op1";
+function safeJsonGet(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
 }
+
+let activeRole = localStorage.getItem(`${APP_PREFIX}_last_role`) || "op1";
+if (!ROLE_CONFIG[activeRole]) activeRole = "op1";
+if (activeRole === "admin" && sessionStorage.getItem(`${APP_PREFIX}_admin_unlocked`) !== "1") activeRole = "op1";
 
 let gpsList = loadGpsList();
 let GP_BY_CODE = {};
 let entries = {};
 let dropdownLists = loadDropdownLists();
 let customStationMaster = loadCustomStationMaster();
+let activityLogs = safeJsonGet(`${APP_PREFIX}_activity_log`, []);
+if (!Array.isArray(activityLogs)) activityLogs = [];
+let recentEmails = safeJsonGet(`${APP_PREFIX}_recent_emails`, []);
+if (!Array.isArray(recentEmails)) recentEmails = [];
+
 let currentPage = 1;
 let changeCounter = 0;
 let currentModalRowKey = null;
@@ -1164,8 +1675,13 @@ let cloudFlushTimer = null;
 let extraSeq = 1;
 let lastKnownConfigVersion = 0;
 let isSyncing = false;
+let selectedOpDashKey = null;
+let opDashCollapsed = false;
+let blkProgCollapsed = false;
+let bulkSelectedCodes = new Set();
+let logDebounceTimers = {};
 
-let pendingRowQueue = JSON.parse(localStorage.getItem(`${APP_PREFIX}_pending_rows`) || "{}");
+let pendingRowQueue = safeJsonGet(`${APP_PREFIX}_pending_rows`, {});
 let comboCtx = { field: null, mode: null, rowKey: null, inputEl: null };
 let managerActiveTab = "stationId";
 let editingGpOldCode = null;
@@ -1179,6 +1695,7 @@ function setCloudPill(state, text) {
   const pill = document.getElementById("cloudPill");
   const dot = document.getElementById("cloudDot");
   const lbl = document.getElementById("cloudStatus");
+  if (!pill || !dot || !lbl) return;
   pill.className = "status-pill" + (state === "warn" ? " warn" : state === "err" ? " err" : "");
   dot.className = "dot" + (state === "warn" ? " warn" : state === "err" ? " err" : "");
   lbl.textContent = text;
@@ -1209,7 +1726,6 @@ async function cloudPost(payload) {
 function queueRowPush(rowKey, isDelete = false) {
   pendingRowQueue[rowKey] = isDelete ? { delete: true } : true;
   localStorage.setItem(`${APP_PREFIX}_pending_rows`, JSON.stringify(pendingRowQueue));
-
   if (!getCloudUrl()) return;
   clearTimeout(cloudFlushTimer);
   cloudFlushTimer = setTimeout(() => flushPendingRows(), 850);
@@ -1224,7 +1740,8 @@ function buildRowPayloadItem(rowKey, isDelete = false) {
     rowKey, sno: gpRow[0], block: gpRow[1], code: gpRow[2], gp: gpRow[3],
     pvtg: rec.pvtg || "", operator: rec.operator || "", stationId: rec.stationId || "",
     operatorId: rec.operatorId || "", mobile: rec.mobile || "", location: rec.location || "",
-    distance: rec.distance || "", modifiedBy: rec.modifiedBy || activeRole,
+    distance: rec.distance || "", locked: !!rec.locked,
+    modifiedBy: rec.modifiedBy || activeRole,
     modifiedByName: rec.modifiedByName || ROLE_CONFIG[activeRole].label,
     modifiedAt: rec.modifiedAt || new Date().toISOString(),
     isExtra: isExtraKey(rowKey), gpCode, createdAt: rec.createdAt || ""
@@ -1459,7 +1976,7 @@ function updateAdminVisibility(role) {
 
 /* ---------------- Master Data Loaders ---------------- */
 function loadGpsList() {
-  const saved = JSON.parse(localStorage.getItem(`${APP_PREFIX}_gp_master`) || "null");
+  const saved = safeJsonGet(`${APP_PREFIX}_gp_master`, null);
   if (Array.isArray(saved) && saved.length > 0) {
     return saved.map(([sno, block, code, gp]) => [Number(sno) || 1, String(block || "").trim(), String(code || "").trim().toUpperCase(), String(gp || "").trim().toUpperCase()]);
   }
@@ -1476,25 +1993,27 @@ function rebuildGpMeta() {
   for (const [, block] of gpsList) blockCounts[block] = (blockCounts[block] || 0) + 1;
   const blocks = Object.keys(blockCounts);
 
-  const bf = document.getElementById("blockFilter");
-  if (bf) {
-    const prev = bf.value || "ALL";
-    bf.innerHTML = `<option value="ALL">सभी ब्लॉक (${gpsList.length})</option>` + blocks.map(b => `<option value="${esc(b)}">${esc(b)} (${blockCounts[b]})</option>`).join("");
-    bf.value = blocks.includes(prev) ? prev : "ALL";
-  }
+  const fillBlockSelect = (el, allLabel) => {
+    if (!el) return;
+    const prev = el.value || "ALL";
+    el.innerHTML = `<option value="ALL">${allLabel} (${gpsList.length})</option>` + blocks.map(b => `<option value="${esc(b)}">${esc(b)} (${blockCounts[b]})</option>`).join("");
+    el.value = blocks.includes(prev) ? prev : "ALL";
+  };
+
+  fillBlockSelect(document.getElementById("blockFilter"), "सभी ब्लॉक");
+  fillBlockSelect(document.getElementById("gmBlockFilter"), "सभी ब्लॉक");
+  fillBlockSelect(document.getElementById("pendingBlockFilter"), "सभी ब्लॉक");
+  fillBlockSelect(document.getElementById("opDashBlockFilter"), "सभी ब्लॉक");
+  fillBlockSelect(document.getElementById("baBlockFilter"), "सभी ब्लॉक");
+  fillBlockSelect(document.getElementById("em_blkSelect"), "सभी ब्लॉक");
+
   const bdl = document.getElementById("blockDatalist");
   if (bdl) bdl.innerHTML = blocks.map(b => `<option value="${esc(b)}"></option>`).join("");
-  const gmf = document.getElementById("gmBlockFilter");
-  if (gmf) {
-    const prevG = gmf.value || "ALL";
-    gmf.innerHTML = `<option value="ALL">सभी ब्लॉक (${gpsList.length})</option>` + blocks.map(b => `<option value="${esc(b)}">${esc(b)} (${blockCounts[b]})</option>`).join("");
-    gmf.value = blocks.includes(prevG) ? prevG : "ALL";
-  }
   const gmob = document.getElementById("gm_oldBlock");
   if (gmob) gmob.innerHTML = blocks.map(b => `<option value="${esc(b)}">${esc(b)} (${blockCounts[b]})</option>`).join("");
 }
 
-function loadCustomStationMaster() { return JSON.parse(localStorage.getItem(`${APP_PREFIX}_station_master`) || "{}"); }
+function loadCustomStationMaster() { return safeJsonGet(`${APP_PREFIX}_station_master`, {}); }
 function saveCustomStationMaster() { localStorage.setItem(`${APP_PREFIX}_station_master`, JSON.stringify(customStationMaster)); }
 
 function sortUniqueUpper(arr) {
@@ -1507,7 +2026,7 @@ function sortUniqueUpper(arr) {
 }
 
 function loadDropdownLists() {
-  const saved = JSON.parse(localStorage.getItem(`${APP_PREFIX}_dropdown_lists`) || "null");
+  const saved = safeJsonGet(`${APP_PREFIX}_dropdown_lists`, null);
   if (!saved) {
     const init = {};
     ALL_LIST_KEYS.forEach(k => { init[k] = sortUniqueUpper(DEFAULT_DROPDOWN_LISTS[k]); });
@@ -1537,6 +2056,13 @@ function forceUpperCase(el) {
   }
 }
 
+function parseDistanceKm(val) {
+  const s = String(val || "").trim();
+  if (!s) return null;
+  const m = s.match(/(\d+(\.\d+)?)/);
+  return m ? parseFloat(m[1]) : null;
+}
+
 function normalizeRecordUpper(rec, rowKey = "") {
   if (!rec || typeof rec !== "object") return {};
   const extra = isExtraKey(rowKey) || !!rec._isExtra;
@@ -1548,6 +2074,7 @@ function normalizeRecordUpper(rec, rowKey = "") {
     mobile: String(rec.mobile || "").trim().toUpperCase(),
     location: String(rec.location || "").trim().toUpperCase(),
     distance: String(rec.distance || "").trim().toUpperCase(),
+    locked: !!rec.locked,
     modifiedBy: rec.modifiedBy || activeRole,
     modifiedByName: String(rec.modifiedByName || "").trim().toUpperCase(),
     modifiedAt: rec.modifiedAt || new Date().toISOString(),
@@ -1565,23 +2092,35 @@ function normalizeAllEntriesUpper(obj) {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  loadSettings();
-  rebuildGpMeta();
-  switchRole(activeRole, true);
-  startAutoSnapshotTimer();
+  try {
+    loadSettings();
+    rebuildGpMeta();
+    renderRecentEmailsDatalist();
+    switchRole(activeRole, true);
+    startAutoSnapshotTimer();
 
-  pullFromCloud(false);
-  cloudPollTimer = setInterval(() => pullFromCloud(false), 15000);
+    pullFromCloud(false);
+    cloudPollTimer = setInterval(() => pullFromCloud(false), 15000);
 
-  document.addEventListener("click", (e) => {
-    const pop = document.getElementById("comboPopover");
-    if (!pop.classList.contains("open")) return;
-    if (pop.contains(e.target) || e.target.closest(".dd-btn")) return;
-    closeComboPopover();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeComboPopover();
-  });
+    document.addEventListener("click", (e) => {
+      const pop = document.getElementById("comboPopover");
+      if (!pop || !pop.classList.contains("open")) return;
+      if (pop.contains(e.target) || e.target.closest(".dd-btn")) return;
+      closeComboPopover();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeComboPopover();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        createSnapshot(true);
+        flushPendingRows();
+      }
+    });
+  } catch (err) {
+    const tb = document.getElementById("tableBody");
+    if (tb) tb.innerHTML = `<tr><td colspan="13" style="padding:20px; color:#b91c1c; font-weight:700;">❌ लोड करने में त्रुटि: ${esc(err.message)}</td></tr>`;
+    console.error(err);
+  }
 });
 
 function getStorageKey() { return `${APP_PREFIX}_master_entries`; }
@@ -1589,9 +2128,11 @@ function getSnapshotKey() { return `${APP_PREFIX}_snaps`; }
 function getMetaKey(role = activeRole) { return `${APP_PREFIX}_meta_${role}`; }
 
 function loadSettings() {
-  const s = JSON.parse(localStorage.getItem(`${APP_PREFIX}_settings`) || "{}");
-  document.getElementById("autoSnapToggle").checked = s.autoSnap !== false;
-  document.getElementById("autoDownloadToggle").checked = !!s.autoDownload;
+  const s = safeJsonGet(`${APP_PREFIX}_settings`, {});
+  const a1 = document.getElementById("autoSnapToggle");
+  const a2 = document.getElementById("autoDownloadToggle");
+  if (a1) a1.checked = s.autoSnap !== false;
+  if (a2) a2.checked = !!s.autoDownload;
 }
 function saveSettings() {
   localStorage.setItem(`${APP_PREFIX}_settings`, JSON.stringify({
@@ -1611,17 +2152,17 @@ function switchRole(role, initial = false) {
   topbar.className = `topbar no-print ${ROLE_CONFIG[role].cls}`;
   document.getElementById("roleSubtitle").textContent = ROLE_CONFIG[role].subtitle;
 
-  const meta = JSON.parse(localStorage.getItem(getMetaKey(role)) || "{}");
+  const meta = safeJsonGet(getMetaKey(role), {});
   document.getElementById("operatorDisplayName").value = (meta.displayName || ROLE_CONFIG[role].label).toUpperCase();
 
   const wfText = document.getElementById("workflowText");
   if (role === "admin") {
-    wfText.innerHTML = `आप अभी <b>Admin (मेन मास्टर)</b> मोड में हैं। आप यहाँ से <b>📋 ड्रॉपडाउन / नया ऑपरेटर मैनेजर</b> में Excel Import/Export, नया Station ID + विवरण जोड़ना व ब्लॉक/पंचायत एडिट कर सकते हैं।`;
+    wfText.innerHTML = `आप <b>Admin</b> मोड में हैं। आप <b>🔒 Row Lock</b>, <b>⚡ Bulk Assign</b>, <b>🛡️ Error Check</b> व <b>📧 Email रिपोर्ट</b> चला सकते हैं। लाल पंक्तियाँ छूटी पंचायतें हैं।`;
   } else {
-    wfText.innerHTML = `आप अभी <b>${ROLE_CONFIG[role].label}</b> मोड में हैं। <b>STATION ID</b> चुनते या डालते ही <b>OPERATOR NAME, OPERATOR ID, MOBILE NO.</b> व <b>KENDRA LOCATION</b> ऑटो-फिल होंगे। किसी पंचायत में दूसरा ऑपरेटर जोड़ने के लिए <b>➕ Add</b> दबाएं।`;
+    wfText.innerHTML = `आप <b>${ROLE_CONFIG[role].label}</b> मोड में हैं। <b>लाल पंक्तियाँ</b> छूटी हुई पंचायतें हैं। टेबल में <b>Enter / Arrow Keys</b> से तेज़ एंट्री करें व <b>Ctrl+S</b> से सेव करें।`;
   }
 
-  const rawLoaded = JSON.parse(localStorage.getItem(getStorageKey()) || "{}");
+  const rawLoaded = safeJsonGet(getStorageKey(), {});
   entries = normalizeAllEntriesUpper(rawLoaded);
   localStorage.setItem(getStorageKey(), JSON.stringify(entries));
 
@@ -1670,23 +2211,858 @@ function getAllDisplayRows() {
   return rows;
 }
 
+function quickFilterStatus(statusVal) {
+  document.getElementById("statusFilter").value = statusVal;
+  document.getElementById("distFilter").value = "ALL";
+  resetPageAndRender();
+  document.getElementById("gpTable").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function quickFilterDist(distVal) {
+  document.getElementById("distFilter").value = distVal;
+  document.getElementById("statusFilter").value = "ALL";
+  resetPageAndRender();
+  document.getElementById("gpTable").scrollIntoView({ behavior: "smooth", block: "start" });
+  showToast("10+ KM दूरी वाली पंचायतें फिल्टर की गईं");
+}
+
+/* ---------------- Activity Log ---------------- */
+function getCurrentUserLabel() {
+  return (document.getElementById("operatorDisplayName")?.value.trim() || ROLE_CONFIG[activeRole].label).toUpperCase();
+}
+
+function logActivity(action, gpCode, gpName, details) {
+  activityLogs.unshift({
+    id: Date.now() + Math.random(),
+    time: new Date().toLocaleString("hi-IN"),
+    role: activeRole,
+    user: getCurrentUserLabel(),
+    action: String(action || "").toUpperCase(),
+    gpCode: String(gpCode || ""),
+    gpName: String(gpName || ""),
+    details: String(details || "")
+  });
+  if (activityLogs.length > 300) activityLogs.length = 300;
+  localStorage.setItem(`${APP_PREFIX}_activity_log`, JSON.stringify(activityLogs));
+}
+
+function scheduleRowSaveLog(rowKey) {
+  clearTimeout(logDebounceTimers[rowKey]);
+  logDebounceTimers[rowKey] = setTimeout(() => {
+    const rec = entries[rowKey];
+    const gpCode = getGpCodeFromRowKey(rowKey);
+    const gpName = GP_BY_CODE[gpCode] ? GP_BY_CODE[gpCode][3] : gpCode;
+    if (!rec) logActivity("CLEAR_ROW", gpCode, gpName, "डेटा हटाया गया");
+    else logActivity("UPDATE_ROW", gpCode, gpName, `Op: ${rec.operator || "-"}, STN: ${rec.stationId || "-"}, Mob: ${rec.mobile || "-"}`);
+  }, 1800);
+}
+
+function openActivityLogModal() {
+  document.getElementById("logSearch").value = "";
+  document.getElementById("logRoleFilter").value = "ALL";
+  renderActivityLogList();
+  document.getElementById("activityLogModal").classList.add("open");
+}
+
+function renderActivityLogList() {
+  const q = document.getElementById("logSearch").value.trim().toLowerCase();
+  const rFilter = document.getElementById("logRoleFilter").value;
+  const filtered = activityLogs.filter(l =>
+    (rFilter === "ALL" || l.role === rFilter) &&
+    (!q || `${l.time} ${l.user} ${l.action} ${l.gpName} ${l.gpCode} ${l.details}`.toLowerCase().includes(q))
+  );
+  const tbody = document.getElementById("activityLogTableBody");
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:20px; color:#64748b;">अभी कोई गतिविधि लॉग नहीं है।</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.slice(0, 200).map(l => `
+    <tr>
+      <td style="font-size:11px;">${esc(l.time)}</td>
+      <td><span class="badge ${l.role === 'op1' ? 'b-op1' : l.role === 'op2' ? 'b-op2' : 'b-admin'}">${esc(l.user)}</span></td>
+      <td><strong>${esc(l.action)}</strong></td>
+      <td>${esc(l.gpName)} ${l.gpCode ? `<code>(${esc(l.gpCode)})</code>` : ""}</td>
+      <td style="font-size:11.5px;">${esc(l.details)}</td>
+    </tr>
+  `).join("");
+}
+
+function clearActivityLog() {
+  if (activeRole !== "admin" || !confirm("क्या आप वाकई पूरा Activity Log साफ़ करना चाहते हैं?")) return;
+  activityLogs = [];
+  localStorage.setItem(`${APP_PREFIX}_activity_log`, "[]");
+  renderActivityLogList();
+  showToast("Activity Log साफ़ हो गया");
+}
+
+function exportActivityLogExcel() {
+  const matrix = [["Time", "Role", "User", "Action", "GP Code", "Gram Panchayat", "Details"]];
+  activityLogs.forEach(l => matrix.push([l.time, l.role, l.user, l.action, l.gpCode, l.gpName, l.details]));
+  exportAoaAsExcel(matrix, `Activity_Log_${new Date().toISOString().slice(0, 10)}.xlsx`, "ACTIVITY_LOG", [{ wch: 20 }, { wch: 10 }, { wch: 18 }, { wch: 15 }, { wch: 12 }, { wch: 22 }, { wch: 40 }]);
+}
+
+/* ---------------- Block-wise Progress Dashboard ---------------- */
+function getBlockWiseStats() {
+  const allRows = getAllDisplayRows();
+  const stats = {};
+  for (const [, block] of gpsList) {
+    if (!stats[block]) stats[block] = { block, total: 0, gpFilled: new Set(), gpDist0: new Set(), gpDist10: new Set() };
+    stats[block].total++;
+  }
+  for (const row of allRows) {
+    const rec = entries[row.rowKey];
+    const st = stats[row.block];
+    if (!st) continue;
+    if (isRowFilled(rec, row.rowKey)) {
+      st.gpFilled.add(row.gpCode);
+      const km = parseDistanceKm(rec.distance);
+      if (km === 0) st.gpDist0.add(row.gpCode);
+      if (km !== null && km >= 10) st.gpDist10.add(row.gpCode);
+    }
+  }
+  return Object.values(stats).map(s => {
+    const filled = s.gpFilled.size;
+    const pending = s.total - filled;
+    const pct = s.total ? ((filled / s.total) * 100).toFixed(1) : "0.0";
+    return { block: s.block, total: s.total, filled, pending, pct, dist0: s.gpDist0.size, dist10Plus: s.gpDist10.size };
+  });
+}
+
+function toggleBlockProgress() {
+  blkProgCollapsed = !blkProgCollapsed;
+  document.getElementById("blockProgressGrid").style.display = blkProgCollapsed ? "none" : "grid";
+  document.getElementById("blkProgToggleBtn").textContent = blkProgCollapsed ? "▼ दिखाएं" : "▲ छुपाएं";
+}
+
+function renderBlockProgress() {
+  const grid = document.getElementById("blockProgressGrid");
+  if (!grid) return;
+  const activeBlk = document.getElementById("blockFilter")?.value || "ALL";
+  const list = getBlockWiseStats();
+
+  grid.innerHTML = list.map(b => `
+    <div class="block-prog-item ${activeBlk === b.block ? 'active' : ''}" onclick="filterByBlockCard('${escAttr(b.block)}')">
+      <div class="block-prog-top">
+        <span>📍 ${esc(b.block)}</span>
+        <span style="color:${Number(b.pct) >= 90 ? '#15803d' : Number(b.pct) >= 50 ? '#1d4ed8' : '#b91c1c'};">${b.pct}% पूर्ण</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${b.pct}%;"></div></div>
+      <div class="block-prog-meta">
+        <span>कुल: <b>${b.total}</b> | भरी: <b style="color:#15803d;">${b.filled}</b> | छूटी: <b style="color:#dc2626;">${b.pending}</b></span>
+        <span>0KM: <b>${b.dist0}</b> | 10+KM: <b>${b.dist10Plus}</b></span>
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterByBlockCard(blockName) {
+  const bf = document.getElementById("blockFilter");
+  bf.value = (bf.value === blockName) ? "ALL" : blockName;
+  resetPageAndRender();
+  renderBlockProgress();
+  document.getElementById("gpTable").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------------- Pending Panchayats List Modal ---------------- */
+function getPendingPanchayats() {
+  const allRows = getAllDisplayRows();
+  const gpStatus = {};
+  for (const [sno, block, code, gp] of gpsList) gpStatus[code] = { sno, block, code, gp, anyFilled: false };
+  for (const row of allRows) {
+    const rec = entries[row.rowKey];
+    if (isRowFilled(rec, row.rowKey) && gpStatus[row.gpCode]) gpStatus[row.gpCode].anyFilled = true;
+  }
+  return Object.values(gpStatus).filter(g => !g.anyFilled);
+}
+
+function openPendingModal() {
+  document.getElementById("pendingSearchInput").value = "";
+  const pbf = document.getElementById("pendingBlockFilter");
+  if (pbf) pbf.value = document.getElementById("blockFilter").value || "ALL";
+  renderPendingModalList();
+  document.getElementById("pendingModal").classList.add("open");
+}
+
+function renderPendingModalList() {
+  const q = document.getElementById("pendingSearchInput").value.trim().toLowerCase();
+  const blk = document.getElementById("pendingBlockFilter").value || "ALL";
+  const allPending = getPendingPanchayats();
+  document.getElementById("pendingModalCount").textContent = allPending.length;
+
+  const filtered = allPending.filter(g =>
+    (blk === "ALL" || g.block === blk) &&
+    (!q || `${g.sno} ${g.block} ${g.code} ${g.gp}`.toLowerCase().includes(q))
+  );
+
+  const tbody = document.getElementById("pendingModalTableBody");
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:22px; color:#15803d; font-weight:700;">🎉 कोई खाली / छूटी हुई पंचायत नहीं बची!</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map(g => `
+    <tr style="background:#fffafb;">
+      <td><strong>${g.sno}</strong></td>
+      <td>${esc(g.block)}</td>
+      <td><code>${esc(g.code)}</code></td>
+      <td><strong style="color:#991b1b;">${esc(g.gp)}</strong></td>
+      <td><span class="badge b-pending-red">⚠️ छूटा / खाली</span></td>
+      <td><button class="btn-primary" style="padding:4px 9px; font-size:11.5px;" onclick="fillPendingGp('${escAttr(g.code)}')">📝 डेटा भरें</button></td>
+    </tr>
+  `).join("");
+}
+
+function fillPendingGp(gpCode) {
+  closeModal("pendingModal");
+  openFormModal(gpCode);
+}
+
+function applyPendingFilterToMainTable() {
+  document.getElementById("blockFilter").value = document.getElementById("pendingBlockFilter").value || "ALL";
+  document.getElementById("statusFilter").value = "PENDING";
+  document.getElementById("searchInput").value = "";
+  closeModal("pendingModal");
+  resetPageAndRender();
+  renderBlockProgress();
+  document.getElementById("gpTable").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function exportPendingExcel() {
+  const blk = document.getElementById("pendingBlockFilter").value || "ALL";
+  const q = document.getElementById("pendingSearchInput").value.trim().toLowerCase();
+  const list = getPendingPanchayats().filter(g => (blk === "ALL" || g.block === blk) && (!q || `${g.sno} ${g.block} ${g.code} ${g.gp}`.toLowerCase().includes(q)));
+  const matrix = [["S.No.", "Block", "LGD Code", "Gram Panchayat", "Status"]];
+  list.forEach(g => matrix.push([g.sno, g.block, g.code, g.gp, "PENDING"]));
+  exportAoaAsExcel(matrix, `Pending_Gram_Panchayats_${new Date().toISOString().slice(0, 10)}.xlsx`, "PENDING_GP", [{ wch: 8 }, { wch: 15 }, { wch: 15 }, { wch: 28 }, { wch: 14 }]);
+  showToast(`${list.length} पेंडिंग पंचायतों की Excel डाउनलोड हो गई`);
+}
+
+/* ---------------- Operator-wise Dashboard + WhatsApp / Call / Email ---------------- */
+function getOperatorDashboardGroups(blockFilter = "ALL", includeZero = false) {
+  const groupsMap = {};
+  const ensureGroup = (key, displayName) => {
+    if (!groupsMap[key]) {
+      groupsMap[key] = { key, name: displayName, stationIds: new Set(), operatorIds: new Set(), mobiles: new Set(), locations: new Set(), rows: [] };
+    }
+    return groupsMap[key];
+  };
+
+  for (const row of getAllDisplayRows()) {
+    if (blockFilter !== "ALL" && row.block !== blockFilter) continue;
+    const rec = entries[row.rowKey];
+    if (!isRowFilled(rec, row.rowKey)) continue;
+
+    const opName = (rec.operator || "").trim().toUpperCase();
+    const stId = (rec.stationId || "").trim().toUpperCase();
+    const opId = (rec.operatorId || "").trim().toUpperCase();
+    const mob = (rec.mobile || "").trim().toUpperCase();
+    const loc = (rec.location || "").trim().toUpperCase();
+    if (!opName && !stId && !opId && !mob) continue;
+
+    const key = opName || `[बिना नाम: ${stId || opId || mob}]`;
+    const g = ensureGroup(key, key);
+    if (stId) g.stationIds.add(stId);
+    if (opId) g.operatorIds.add(opId);
+    if (mob) g.mobiles.add(mob);
+    if (loc) g.locations.add(loc);
+    g.rows.push({
+      rowKey: row.rowKey, sno: row.sno, block: row.block, code: row.code, gp: row.gp,
+      pvtg: rec.pvtg || "", stationId: stId, operatorId: opId, mobile: mob,
+      location: loc, distance: rec.distance || "", isExtra: row.isExtra
+    });
+  }
+
+  if (includeZero) {
+    for (const opName of (dropdownLists.operator || [])) {
+      const key = String(opName || "").trim().toUpperCase();
+      if (key && !groupsMap[key]) ensureGroup(key, key);
+    }
+    const allMasters = { ...STATION_MASTER_PRESET, ...customStationMaster };
+    for (const [st, m] of Object.entries(allMasters)) {
+      const key = String(m.operator || "").trim().toUpperCase();
+      if (!key) continue;
+      const g = ensureGroup(key, key);
+      if (g.rows.length === 0) {
+        if (st) g.stationIds.add(st);
+        if (m.operatorId) g.operatorIds.add(m.operatorId);
+        if (m.mobile) g.mobiles.add(m.mobile);
+        if (m.location) g.locations.add(m.location);
+      }
+    }
+  }
+
+  return Object.values(groupsMap).sort((a, b) => (b.rows.length - a.rows.length) || a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+}
+
+function toggleOperatorDashboard(forceOpen = false) {
+  const body = document.getElementById("opDashBody");
+  const btn = document.getElementById("opDashToggleBtn");
+  const card = document.getElementById("operatorDashboardCard");
+  opDashCollapsed = forceOpen ? false : !opDashCollapsed;
+  body.style.display = opDashCollapsed ? "none" : "block";
+  btn.textContent = opDashCollapsed ? "▼ दिखाएं" : "▲ छुपाएं";
+  if (forceOpen) card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderOperatorDashboard() {
+  const search = (document.getElementById("opDashSearch")?.value || "").trim().toUpperCase();
+  const blk = document.getElementById("opDashBlockFilter")?.value || "ALL";
+  const showZero = !!document.getElementById("opDashShowZero")?.checked;
+
+  const activeGroups = getOperatorDashboardGroups("ALL", false);
+  const statOpEl = document.getElementById("statOperators");
+  if (statOpEl) statOpEl.textContent = activeGroups.length;
+  const badgeEl = document.getElementById("opDashBadge");
+  if (badgeEl) badgeEl.textContent = `${activeGroups.length} सक्रिय ऑपरेटर`;
+
+  const groups = getOperatorDashboardGroups(blk, showZero);
+  const filtered = search ? groups.filter(g => [g.name, ...g.stationIds, ...g.operatorIds, ...g.mobiles, ...g.locations, ...g.rows.map(r => `${r.gp} ${r.block} ${r.code}`)].join(" ").toUpperCase().includes(search)) : groups;
+
+  const grid = document.getElementById("opChipsGrid");
+  if (!grid) return;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; padding:14px; text-align:center; color:#64748b; font-size:12.5px;">अभी कोई ऑपरेटर एंट्री उपलब्ध नहीं है (या खोज से मेल नहीं खाया)।</div>`;
+    renderOperatorDetailPanel(groups);
+    return;
+  }
+
+  grid.innerHTML = filtered.map(g => {
+    const isSel = selectedOpDashKey === g.key;
+    const stText = Array.from(g.stationIds).slice(0, 2).join(", ") || "NO STN";
+    const mobText = Array.from(g.mobiles)[0] || "";
+    const meta = [stText, mobText].filter(Boolean).join(" • ");
+    const zeroCls = g.rows.length === 0 ? "zero-op" : "";
+    return `<button type="button" class="op-chip ${isSel ? "active" : ""} ${zeroCls}" onclick="selectOperatorInDashboard('${escAttr(g.key)}')">
+      <div class="op-chip-info">
+        <div class="op-chip-name" title="${esc(g.name)}">👤 ${esc(g.name)}</div>
+        <div class="op-chip-meta" title="${esc(meta)}">${esc(meta)}</div>
+      </div>
+      <span class="op-chip-count">${g.rows.length} पंचायत</span>
+    </button>`;
+  }).join("");
+
+  renderOperatorDetailPanel(groups);
+}
+
+function selectOperatorInDashboard(opKey) {
+  selectedOpDashKey = (selectedOpDashKey === opKey) ? null : opKey;
+  renderOperatorDashboard();
+}
+
+function getWaPhoneDigits(mob) {
+  const d = String(mob || "").replace(/\D/g, "");
+  return d.length === 10 ? "91" + d : d;
+}
+
+function sendOperatorWhatsApp(opKey) {
+  const blk = document.getElementById("opDashBlockFilter")?.value || "ALL";
+  const g = getOperatorDashboardGroups(blk, true).find(x => x.key === opKey);
+  if (!g) return;
+  const mob = Array.from(g.mobiles)[0] || "";
+  const waNum = getWaPhoneDigits(mob);
+  if (!waNum) { alert("इस ऑपरेटर का वैध मोबाइल नंबर दर्ज नहीं है।"); return; }
+
+  const st = Array.from(g.stationIds).join(", ") || "-";
+  const loc = Array.from(g.locations)[0] || "-";
+  const gpLines = g.rows.map((r, i) => `${i + 1}. ${r.gp} (${r.block}) - Dist: ${r.distance || "0"}`).join("\n");
+  const msg = `नमस्ते ${g.name} जी,\nआधार केंद्र (Station ID: ${st}, Location: ${loc}) के अंतर्गत आपकी आवंटित ग्राम पंचायतें (${g.rows.length}):\n\n${gpLines || "अभी कोई पंचायत आवंटित नहीं"}\n\n- ग्राम पंचायत आधार पोर्टल (Kabirdham)`;
+  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function renderOperatorDetailPanel(groups) {
+  const panel = document.getElementById("opDetailPanel");
+  if (!panel) return;
+  if (!selectedOpDashKey) { panel.classList.remove("open"); panel.innerHTML = ""; return; }
+  const g = groups.find(x => x.key === selectedOpDashKey);
+  if (!g) { panel.classList.remove("open"); panel.innerHTML = ""; return; }
+
+  const stList = Array.from(g.stationIds).join(", ") || "-";
+  const idList = Array.from(g.operatorIds).join(", ") || "-";
+  const mobFirst = Array.from(g.mobiles)[0] || "";
+  const mobList = Array.from(g.mobiles).join(", ") || "-";
+  const searchTerm = g.name.startsWith("[बिना नाम:") ? (Array.from(g.stationIds)[0] || "") : g.name;
+
+  const gpTagsHtml = g.rows.length
+    ? g.rows.map(r => `<span class="op-gp-tag" title="क्लिक कर एडिट करें" onclick="openFormModal('${escAttr(r.rowKey)}')">📍 ${esc(r.gp)} (${esc(r.block)})</span>`).join("")
+    : `<span style="color:#b45309; font-size:12px; font-weight:600;">इस ऑपरेटर को अभी कोई ग्राम पंचायत आवंटित नहीं है।</span>`;
+
+  const rowsHtml = g.rows.map((r, i) => `
+    <tr>
+      <td><strong>${i + 1}</strong></td>
+      <td>${esc(r.block)}</td>
+      <td><code>${esc(r.code)}</code></td>
+      <td><strong style="color:#1e3a8a;">${esc(r.gp)}</strong>${r.isExtra ? ` <span class="badge b-extra">अतिरिक्त</span>` : ""}</td>
+      <td>${esc(r.pvtg || "-")}</td>
+      <td><code>${esc(r.stationId || "-")}</code></td>
+      <td>${esc(r.location || "-")}</td>
+      <td>${esc(r.distance || "-")}</td>
+      <td><button class="btn-mini" onclick="openFormModal('${escAttr(r.rowKey)}')">📝 एडिट</button></td>
+    </tr>
+  `).join("");
+
+  const callBtn = /^\d{10}$/.test(mobFirst) ? `<a class="btn btn-outline" style="padding:5px 9px; font-size:11.5px;" href="tel:${escAttr(mobFirst)}">📞 Call</a>` : "";
+  const waBtn = /^\d{10}$/.test(mobFirst) ? `<button class="btn-wa" style="padding:5px 9px; font-size:11.5px;" onclick="sendOperatorWhatsApp('${escAttr(g.key)}')">💬 WhatsApp</button>` : "";
+
+  panel.innerHTML = `
+    <div class="op-detail-head">
+      <div>
+        <strong style="font-size:14px; color:#0f172a;">👤 ${esc(g.name)}</strong>
+        <span class="badge b-op1" style="margin-left:6px;">कुल पंचायतें: ${g.rows.length}</span>
+        <div style="font-size:11.5px; color:#334155; margin-top:3px;">
+          <b>Station ID:</b> ${esc(stList)} &nbsp;|&nbsp; <b>Operator ID:</b> ${esc(idList)} &nbsp;|&nbsp; <b>Mobile:</b> ${esc(mobList)}
+        </div>
+      </div>
+      <div class="btn-group">
+        ${callBtn}
+        ${waBtn}
+        <button class="btn-mail" style="padding:5px 9px; font-size:11.5px;" onclick="openEmailModal('SINGLE_OPERATOR', '${escAttr(g.key)}')">📧 Email</button>
+        ${g.rows.length ? `<button class="btn-primary" style="padding:5px 9px; font-size:11.5px;" onclick="filterMainTableByOperator('${escAttr(searchTerm)}')">🔍 टेबल में दिखाएं</button>` : ""}
+        ${g.rows.length ? `<button class="btn-success" style="padding:5px 9px; font-size:11.5px;" onclick="exportOperatorExcel('${escAttr(g.key)}')">📊 Excel</button>` : ""}
+        <button class="btn-outline" style="padding:5px 9px; font-size:11.5px;" onclick="selectOperatorInDashboard('${escAttr(g.key)}')">✖</button>
+      </div>
+    </div>
+    <div class="op-gp-tags">${gpTagsHtml}</div>
+    ${g.rows.length ? `
+      <div class="mini-table-wrap">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th style="width:45px;">#</th>
+              <th style="width:95px;">Block</th>
+              <th style="width:85px;">LGD Code</th>
+              <th>Gram Panchayat</th>
+              <th style="width:65px;">PVTG</th>
+              <th style="width:95px;">Station ID</th>
+              <th>Kendra Location</th>
+              <th style="width:75px;">Dist</th>
+              <th style="width:75px;">Action</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    ` : ""}
+  `;
+  panel.classList.add("open");
+}
+
+function filterMainTableByOperator(searchTerm) {
+  document.getElementById("searchInput").value = searchTerm;
+  document.getElementById("blockFilter").value = "ALL";
+  document.getElementById("statusFilter").value = "FILLED";
+  document.getElementById("distFilter").value = "ALL";
+  document.getElementById("pvtgFilter").value = "ALL";
+  resetPageAndRender();
+  document.getElementById("gpTable").scrollIntoView({ behavior: "smooth", block: "start" });
+  showToast(`मुख्य टेबल में "${searchTerm}" की पंचायतें फिल्टर की गईं`);
+}
+
+function exportOperatorExcel(opKey) {
+  const blk = document.getElementById("opDashBlockFilter")?.value || "ALL";
+  const g = getOperatorDashboardGroups(blk, true).find(x => x.key === opKey);
+  if (!g) return;
+  const matrix = [["S.No.", "Block", "LGD Code", "Gram Panchayat", "PVTG", "Operator Name", "Station ID", "Operator ID", "Mobile", "Kendra Location", "Distance"]];
+  g.rows.forEach((r, i) => matrix.push([i + 1, r.block, r.code, r.gp, r.pvtg, g.name, r.stationId, r.operatorId, r.mobile, r.location, r.distance]));
+  exportAoaAsExcel(matrix, `Operator_${g.name.replace(/[^a-zA-Z0-9_-]/g, "_")}_Panchayats.xlsx`, "OPERATOR_GPS", [{ wch: 7 }, { wch: 13 }, { wch: 12 }, { wch: 24 }, { wch: 8 }, { wch: 24 }, { wch: 13 }, { wch: 18 }, { wch: 14 }, { wch: 30 }, { wch: 10 }]);
+}
+
+/* ---------------- Bulk Assign Feature ---------------- */
+function openBulkAssignModal() {
+  bulkSelectedCodes = new Set();
+  ["ba_stationId", "ba_operator", "ba_operatorId", "ba_mobile", "ba_location", "ba_distance", "baSearch"].forEach(id => { document.getElementById(id).value = ""; });
+  document.getElementById("ba_pvtg").value = "";
+  document.getElementById("ba_mode").value = "ONLY_EMPTY";
+  document.getElementById("baBlockFilter").value = document.getElementById("blockFilter").value || "ALL";
+  document.getElementById("baOnlyPending").checked = true;
+  renderBulkGpList();
+  document.getElementById("bulkAssignModal").classList.add("open");
+}
+
+function autoFillBulkByStationId(isCommit, forceOverwrite = false) {
+  const st = document.getElementById("ba_stationId").value.trim().toUpperCase();
+  const m = getStationMasterData(st, "");
+  if (!m) return;
+  const setIf = (id, val) => {
+    const el = document.getElementById(id);
+    if (val && (forceOverwrite || !el.value.trim() || el.dataset.af === "1")) { el.value = val; el.dataset.af = "1"; flashAutofilled(el); }
+  };
+  setIf("ba_operator", m.operator);
+  setIf("ba_operatorId", m.operatorId);
+  setIf("ba_mobile", m.mobile);
+  setIf("ba_location", m.location);
+  if (isCommit || forceOverwrite) showToast(`STATION ID "${st}" से विवरण ऑटो-फिल हो गए`);
+}
+
+function getBulkFilteredGps() {
+  const q = document.getElementById("baSearch").value.trim().toLowerCase();
+  const blk = document.getElementById("baBlockFilter").value || "ALL";
+  const onlyPend = document.getElementById("baOnlyPending").checked;
+  const pendingSet = new Set(getPendingPanchayats().map(g => g.code));
+
+  return gpsList.filter(([sno, block, code, gp]) => {
+    if (blk !== "ALL" && block !== blk) return false;
+    if (onlyPend && !pendingSet.has(code)) return false;
+    if (q && !`${sno} ${block} ${code} ${gp}`.toLowerCase().includes(q)) return false;
+    return true;
+  }).map(([sno, block, code, gp]) => ({ sno, block, code, gp, isPend: pendingSet.has(code) }));
+}
+
+function renderBulkGpList() {
+  const list = getBulkFilteredGps();
+  document.getElementById("baSelectedCount").textContent = bulkSelectedCodes.size;
+  const box = document.getElementById("bulkGpList");
+  if (!list.length) { box.innerHTML = `<div style="grid-column:1/-1; padding:14px; text-align:center; color:#64748b;">कोई पंचायत नहीं मिली।</div>`; return; }
+  box.innerHTML = list.map(g => `
+    <label class="bulk-gp-item ${g.isPend ? 'is-pend' : ''}">
+      <input type="checkbox" ${bulkSelectedCodes.has(g.code) ? "checked" : ""} onchange="toggleBulkCode('${escAttr(g.code)}', this.checked)" />
+      <span><strong>${esc(g.gp)}</strong> <span style="color:#475569; font-size:11px;">(${esc(g.block)} | ${esc(g.code)})</span></span>
+    </label>
+  `).join("");
+}
+
+function toggleBulkCode(code, checked) {
+  if (checked) bulkSelectedCodes.add(code);
+  else bulkSelectedCodes.delete(code);
+  document.getElementById("baSelectedCount").textContent = bulkSelectedCodes.size;
+}
+
+function bulkToggleVisible(selectAll) {
+  getBulkFilteredGps().forEach(g => {
+    if (selectAll) bulkSelectedCodes.add(g.code);
+    else bulkSelectedCodes.delete(g.code);
+  });
+  renderBulkGpList();
+}
+
+function applyBulkAssign() {
+  const stationId = document.getElementById("ba_stationId").value.trim().toUpperCase();
+  const operator = document.getElementById("ba_operator").value.trim().toUpperCase();
+  const operatorId = document.getElementById("ba_operatorId").value.trim().toUpperCase();
+  const mobile = document.getElementById("ba_mobile").value.trim().toUpperCase();
+  const location = document.getElementById("ba_location").value.trim().toUpperCase();
+  const pvtg = document.getElementById("ba_pvtg").value.trim().toUpperCase();
+  const distance = document.getElementById("ba_distance").value.trim().toUpperCase();
+  const mode = document.getElementById("ba_mode").value;
+
+  if (!stationId && !operator) { alert("कृपया कम से कम STATION ID या OPERATOR NAME भरें।"); return; }
+  if (!bulkSelectedCodes.size) { alert("कृपया कम से कम एक ग्राम पंचायत चुनें।"); return; }
+
+  createSnapshot(false);
+  const dispName = getCurrentUserLabel();
+  let applied = 0, skippedLocked = 0;
+
+  for (const code of bulkSelectedCodes) {
+    const existing = entries[code];
+    const filled = isRowFilled(existing, code);
+    if (existing && existing.locked && activeRole !== "admin" && mode !== "ADD_EXTRA") { skippedLocked++; continue; }
+
+    let targetKey = code;
+    if (filled && mode === "ONLY_EMPTY") continue;
+    if (filled && mode === "ADD_EXTRA") {
+      targetKey = `${code}__${activeRole}_${Date.now()}_${extraSeq++}`;
+      entries[targetKey] = {
+        _isExtra: true, gpCode: code, createdAt: Date.now(),
+        pvtg: pvtg || existing.pvtg || "", operator, stationId, operatorId, mobile, location, distance,
+        modifiedBy: activeRole, modifiedByName: dispName, modifiedAt: new Date().toISOString()
+      };
+    } else {
+      entries[targetKey] = {
+        ...(existing || {}),
+        pvtg: pvtg || (existing && existing.pvtg) || "",
+        operator: operator || (existing && existing.operator) || "",
+        stationId: stationId || (existing && existing.stationId) || "",
+        operatorId: operatorId || (existing && existing.operatorId) || "",
+        mobile: mobile || (existing && existing.mobile) || "",
+        location: location || (existing && existing.location) || "",
+        distance: distance || (existing && existing.distance) || "",
+        locked: !!(existing && existing.locked),
+        modifiedBy: activeRole, modifiedByName: dispName, modifiedAt: new Date().toISOString()
+      };
+    }
+    learnStationMasterFromRow(targetKey);
+    queueRowPush(targetKey, false);
+    applied++;
+  }
+
+  persistData();
+  logActivity("BULK_ASSIGN", `${applied} GPs`, `${operator || stationId}`, `STN: ${stationId}, Applied: ${applied}, Mode: ${mode}`);
+  updateStats();
+  renderTable();
+  closeModal("bulkAssignModal");
+  showToast(`⚡ ${applied} पंचायतों में डेटा भर दिया गया!` + (skippedLocked ? ` (${skippedLocked} लॉक थीं)` : ""));
+}
+
+/* ---------------- Smart Error Checker ---------------- */
+function getValidationErrors() {
+  const errs = [];
+  const allRows = getAllDisplayRows();
+  const opPerGp = {};
+
+  for (const row of allRows) {
+    const rec = entries[row.rowKey];
+    if (!isRowFilled(rec, row.rowKey)) continue;
+
+    if (rec.mobile && !/^\d{10}$/.test(rec.mobile)) {
+      errs.push({ type: "MOBILE", typeLabel: "गलत मोबाइल नंबर", rowKey: row.rowKey, block: row.block, gp: row.gp, detail: `मोबाइल "${rec.mobile}" 10 अंकों का नहीं है` });
+    }
+    if (!rec.distance) {
+      errs.push({ type: "DISTANCE", typeLabel: "दूरी (Distance) खाली", rowKey: row.rowKey, block: row.block, gp: row.gp, detail: `ऑपरेटर ${rec.operator || "-"} की दूरी नहीं भरी` });
+    }
+    if (!row.isExtra && !rec.pvtg) {
+      errs.push({ type: "PVTG", typeLabel: "PVTG खाली", rowKey: row.rowKey, block: row.block, gp: row.gp, detail: "PVTG (YES/NO) चुना नहीं गया है" });
+    }
+    if (!rec.operator || !rec.stationId || !rec.mobile) {
+      errs.push({ type: "INCOMPLETE", typeLabel: "अधूरा विवरण", rowKey: row.rowKey, block: row.block, gp: row.gp, detail: `खाली: ${[!rec.operator && "Name", !rec.stationId && "Station ID", !rec.mobile && "Mobile"].filter(Boolean).join(", ")}` });
+    }
+    if (rec.operator) {
+      if (!opPerGp[row.gpCode]) opPerGp[row.gpCode] = new Set();
+      if (opPerGp[row.gpCode].has(rec.operator)) {
+        errs.push({ type: "DUPLICATE", typeLabel: "डुप्लिकेट ऑपरेटर", rowKey: row.rowKey, block: row.block, gp: row.gp, detail: `इसी पंचायत में "${rec.operator}" दो बार जुड़ा है` });
+      }
+      opPerGp[row.gpCode].add(rec.operator);
+    }
+  }
+  return errs;
+}
+
+function openErrorCheckModal() {
+  document.getElementById("errTypeFilter").value = "ALL";
+  renderErrorCheckList();
+  document.getElementById("errorCheckModal").classList.add("open");
+}
+
+function renderErrorCheckList() {
+  const allErrs = getValidationErrors();
+  document.getElementById("errTotalBadge").textContent = allErrs.length;
+  const tf = document.getElementById("errTypeFilter").value;
+  const filtered = tf === "ALL" ? allErrs : allErrs.filter(e => e.type === tf);
+  const tbody = document.getElementById("errorCheckTableBody");
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:22px; color:#15803d; font-weight:700;">✅ कोई त्रुटि नहीं मिली! सभी भरी हुई एंट्री सही हैं।</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map((e, i) => `
+    <tr>
+      <td><strong>${i + 1}</strong></td>
+      <td>${esc(e.block)}</td>
+      <td><strong>${esc(e.gp)}</strong></td>
+      <td><span class="badge b-pending-red">${esc(e.typeLabel)}</span></td>
+      <td style="font-size:11.5px;">${esc(e.detail)}</td>
+      <td><button class="btn-primary" style="padding:4px 8px; font-size:11.5px;" onclick="closeModal('errorCheckModal'); openFormModal('${escAttr(e.rowKey)}')">📝 सुधारें</button></td>
+    </tr>
+  `).join("");
+}
+
+function exportErrorsExcel() {
+  const errs = getValidationErrors();
+  const matrix = [["#", "Block", "Gram Panchayat", "Error Type", "Details"]];
+  errs.forEach((e, i) => matrix.push([i + 1, e.block, e.gp, e.typeLabel, e.detail]));
+  exportAoaAsExcel(matrix, `Error_Report_${new Date().toISOString().slice(0, 10)}.xlsx`, "ERRORS", [{ wch: 6 }, { wch: 14 }, { wch: 24 }, { wch: 22 }, { wch: 40 }]);
+}
+
+/* ---------------- Row Lock (Admin Only) ---------------- */
+function toggleRowLock(rowKey) {
+  if (activeRole !== "admin") return;
+  if (!entries[rowKey] || !isRowFilled(entries[rowKey], rowKey)) {
+    showToast("केवल भरी हुई पंक्ति को ही लॉक किया जा सकता है");
+    return;
+  }
+  entries[rowKey].locked = !entries[rowKey].locked;
+  entries[rowKey].modifiedAt = new Date().toISOString();
+  persistData();
+  queueRowPush(rowKey, false);
+  const gpCode = getGpCodeFromRowKey(rowKey);
+  const gpName = GP_BY_CODE[gpCode] ? GP_BY_CODE[gpCode][3] : gpCode;
+  logActivity(entries[rowKey].locked ? "LOCK_ROW" : "UNLOCK_ROW", gpCode, gpName, entries[rowKey].locked ? "पंक्ति लॉक की गई" : "पंक्ति अनलॉक की गई");
+  updateStats();
+  renderTable();
+  showToast(entries[rowKey].locked ? `🔒 "${gpName}" लॉक हो गई` : `🔓 "${gpName}" अनलॉक हो गई`);
+}
+
+function lockAllFilledRows() {
+  if (activeRole !== "admin") return;
+  let count = 0;
+  for (const [rk, rec] of Object.entries(entries)) {
+    if (isRowFilled(rec, rk) && !rec.locked) {
+      rec.locked = true;
+      queueRowPush(rk, false);
+      count++;
+    }
+  }
+  if (!count) { showToast("सभी भरी हुई पंक्तियाँ पहले से लॉक हैं"); return; }
+  persistData();
+  logActivity("LOCK_ALL", "ALL", "MULTIPLE", `${count} भरी हुई पंक्तियाँ लॉक की गईं`);
+  updateStats();
+  renderTable();
+  showToast(`🔒 ${count} भरी हुई पंक्तियाँ लॉक कर दी गईं`);
+}
+
+/* ---------------- Email Sending Feature ---------------- */
+function renderRecentEmailsDatalist() {
+  const dl = document.getElementById("recentEmailsList");
+  if (dl) dl.innerHTML = recentEmails.map(e => `<option value="${esc(e)}"></option>`).join("");
+}
+
+function saveRecentEmail(email) {
+  const clean = String(email || "").trim().toLowerCase();
+  if (!clean || !clean.includes("@")) return;
+  recentEmails = [clean, ...recentEmails.filter(x => x !== clean)].slice(0, 10);
+  localStorage.setItem(`${APP_PREFIX}_recent_emails`, JSON.stringify(recentEmails));
+  localStorage.setItem(`${APP_PREFIX}_last_email_to`, clean);
+  renderRecentEmailsDatalist();
+}
+
+function openEmailModal(defaultType = "SUMMARY", preselectOpKey = null) {
+  const lastTo = localStorage.getItem(`${APP_PREFIX}_last_email_to`) || "";
+  document.getElementById("em_to").value = lastTo;
+  document.getElementById("em_type").value = defaultType;
+  document.getElementById("em_statusBox").style.display = "none";
+
+  const groups = getOperatorDashboardGroups("ALL", false);
+  const opSel = document.getElementById("em_opSelect");
+  opSel.innerHTML = groups.length
+    ? groups.map(g => `<option value="${esc(g.key)}">${esc(g.name)} (${g.rows.length} पंचायत)</option>`).join("")
+    : `<option value="">-- कोई सक्रिय ऑपरेटर नहीं --</option>`;
+  if (preselectOpKey && groups.some(g => g.key === preselectOpKey)) opSel.value = preselectOpKey;
+
+  onEmailTypeChange();
+  document.getElementById("emailModal").classList.add("open");
+}
+
+function onEmailTypeChange() {
+  const t = document.getElementById("em_type").value;
+  document.getElementById("em_opWrap").style.display = (t === "SINGLE_OPERATOR") ? "block" : "none";
+  document.getElementById("em_blkWrap").style.display = (t === "PENDING") ? "block" : "none";
+  buildEmailContent();
+}
+
+function buildEmailContent() {
+  const t = document.getElementById("em_type").value;
+  const dateStr = new Date().toLocaleDateString("hi-IN");
+  const blkStats = getBlockWiseStats();
+  const totalGps = gpsList.length;
+  const pendingList = getPendingPanchayats();
+  const filledGps = totalGps - pendingList.length;
+  const pct = totalGps ? ((filledGps / totalGps) * 100).toFixed(1) : "0.0";
+
+  let subject = "", body = "";
+
+  if (t === "SUMMARY") {
+    subject = `Kabirdham GP Aadhaar Kendra Progress Report (${dateStr})`;
+    const blkLines = blkStats.map(b => `- ${b.block}: Total ${b.total} | Filled ${b.filled} | Pending ${b.pending} (${b.pct}%) | 0KM: ${b.dist0} | 10+KM: ${b.dist10Plus}`).join("\n");
+    body = `नमस्ते,\n\nजिला कबीरधाम ग्राम पंचायत वार आधार केंद्र प्रगति रिपोर्ट (${dateStr}):\n\nकुल ग्राम पंचायत: ${totalGps}\nभरी हुई (Completed): ${filledGps} (${pct}%)\nशेष / छूटी हुई (Pending): ${pendingList.length}\n\nब्लॉक-वार विवरण:\n${blkLines}\n\nसादर,\n${getCurrentUserLabel()}`;
+  } else if (t === "PENDING") {
+    const blk = document.getElementById("em_blkSelect").value || "ALL";
+    const list = pendingList.filter(g => blk === "ALL" || g.block === blk);
+    subject = `Pending Gram Panchayats List (${blk === "ALL" ? "All Blocks" : blk}) - ${list.length} GPs`;
+    const lines = list.slice(0, 120).map((g, i) => `${i + 1}. [${g.block}] ${g.gp} (Code: ${g.code})`).join("\n");
+    const more = list.length > 120 ? `\n...और ${list.length - 120} अन्य पंचायतें (पूरी सूची के लिए Excel देखें)।` : "";
+    body = `नमस्ते,\n\nनिम्नलिखित ${list.length} ग्राम पंचायतों (${blk === "ALL" ? "सभी ब्लॉक" : blk}) की आधार केंद्र एंट्री शेष (Pending) है:\n\n${lines || "कोई पेंडिंग पंचायत नहीं है।"}${more}\n\nसादर,\n${getCurrentUserLabel()}`;
+  } else if (t === "OPERATOR_SUMMARY") {
+    const groups = getOperatorDashboardGroups("ALL", false);
+    subject = `Operator-wise Gram Panchayat Assignment Summary (${groups.length} Operators)`;
+    const lines = groups.map((g, i) => `${i + 1}. ${g.name} | STN: ${Array.from(g.stationIds).join(",")} | Mob: ${Array.from(g.mobiles).join(",")} | GPs (${g.rows.length}): ${g.rows.map(r => r.gp).join(", ")}`).join("\n");
+    body = `नमस्ते,\n\nसक्रिय आधार ऑपरेटर-वार आवंटित ग्राम पंचायत विवरण (${dateStr}):\n\n${lines || "कोई डेटा उपलब्ध नहीं।"}\n\nसादर,\n${getCurrentUserLabel()}`;
+  } else if (t === "SINGLE_OPERATOR") {
+    const opKey = document.getElementById("em_opSelect").value;
+    const g = getOperatorDashboardGroups("ALL", false).find(x => x.key === opKey);
+    if (g) {
+      subject = `Aadhaar Kendra Assigned Panchayats - ${g.name} (${g.rows.length} GPs)`;
+      const lines = g.rows.map((r, i) => `${i + 1}. ${r.gp} (${r.block}, LGD: ${r.code}) | Location: ${r.location || "-"} | Dist: ${r.distance || "-"}`).join("\n");
+      body = `नमस्ते ${g.name} जी,\n\nStation ID: ${Array.from(g.stationIds).join(", ")} | Mobile: ${Array.from(g.mobiles).join(", ")}\nआपकी आवंटित ग्राम पंचायतें (${g.rows.length}):\n\n${lines}\n\nसादर,\n${getCurrentUserLabel()}`;
+    } else {
+      subject = "Operator GP List";
+      body = "कोई ऑपरेटर डेटा उपलब्ध नहीं है।";
+    }
+  } else if (t === "FILTERED") {
+    const rows = getFilteredRows().slice(0, 80);
+    subject = `Filtered GP Aadhaar Report (${rows.length} Rows) - ${dateStr}`;
+    const lines = rows.map((r, i) => {
+      const rec = entries[r.rowKey] || {};
+      return `${i + 1}. [${r.block}] ${r.gp} (${r.code}) -> ${rec.operator || "PENDING"} | STN: ${rec.stationId || "-"} | Mob: ${rec.mobile || "-"}`;
+    }).join("\n");
+    body = `नमस्ते,\n\nफिल्टर की हुई ग्राम पंचायत रिपोर्ट (${dateStr}):\n\n${lines}\n\nसादर,\n${getCurrentUserLabel()}`;
+  }
+
+  document.getElementById("em_subject").value = subject;
+  document.getElementById("em_body").value = body;
+}
+
+function copyEmailContent() {
+  const subj = document.getElementById("em_subject").value;
+  const body = document.getElementById("em_body").value;
+  navigator.clipboard.writeText(`Subject: ${subj}\n\n${body}`).then(() => {
+    showToast("📋 Email विषय व संदेश कॉपी हो गया!");
+  }).catch(() => alert("कॉपी करने की अनुमति नहीं मिली, कृपया टेक्स्ट चुनकर Ctrl+C करें।"));
+}
+
+function sendEmailViaGmailWeb() {
+  const to = document.getElementById("em_to").value.trim();
+  const subj = document.getElementById("em_subject").value.trim();
+  let body = document.getElementById("em_body").value;
+  if (to) saveRecentEmail(to);
+  if (body.length > 1750) body = body.slice(0, 1700) + "\n\n...(शेष सूची के लिए कृपया Excel फाइल संलग्न करें)";
+  window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`, "_blank");
+  logActivity("EMAIL_GMAIL", "-", to || "GMAIL", subj);
+}
+
+function sendEmailViaMailto() {
+  const to = document.getElementById("em_to").value.trim();
+  const subj = document.getElementById("em_subject").value.trim();
+  let body = document.getElementById("em_body").value;
+  if (to) saveRecentEmail(to);
+  if (body.length > 1500) body = body.slice(0, 1450) + "\n\n...(अधिक डेटा के लिए Excel फाइल अटैच करें)";
+  window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  logActivity("EMAIL_APP", "-", to || "MAIL_APP", subj);
+}
+
+async function sendEmailViaCloud() {
+  const to = document.getElementById("em_to").value.trim();
+  const subject = document.getElementById("em_subject").value.trim();
+  const body = document.getElementById("em_body").value;
+  const box = document.getElementById("em_statusBox");
+
+  if (!to || !to.includes("@")) { alert("कृपया प्राप्तकर्ता का सही Email पता (To) लिखें।"); return; }
+  if (!getCloudUrl()) {
+    box.style.display = "block";
+    box.innerHTML = `ℹ️ Google Sheet Cloud URL सेट नहीं है। कृपया <b>🌐 Gmail Web में खोलें</b> या <b>✉️ Email App से भेजें</b> बटन का उपयोग करें।`;
+    return;
+  }
+
+  saveRecentEmail(to);
+  box.style.display = "block";
+  box.innerHTML = "⏳ Cloud के माध्यम से Email भेजा जा रहा है...";
+  try {
+    const resp = await cloudPost({ action: "sendEmail", to, subject, body });
+    if (resp && resp.ok) {
+      box.innerHTML = `✅ <b>सफल!</b> Email सीधे <b>${esc(to)}</b> पर भेज दिया गया।`;
+      logActivity("EMAIL_CLOUD", "-", to, subject);
+      showToast("📧 Email सफलतापूर्वक भेज दिया गया!");
+    } else throw new Error((resp && resp.error) || "Apps Script में sendEmail सपोर्ट नहीं मिला");
+  } catch (err) {
+    box.innerHTML = `⚠️ Auto-Email त्रुटि: ${esc(err.message)}। आप ऊपर दिए <b>🌐 Gmail Web में खोलें</b> बटन से तुरंत भेज सकते हैं।`;
+  }
+}
+
+/* ---------------- Extra Operator Row & Station Master ---------------- */
 function addOperatorRowForGp(gpCode, openInModal = false) {
   const gpRow = GP_BY_CODE[gpCode];
   if (!gpRow) return null;
 
   const primaryRec = entries[gpCode] || {};
-  const dispName = (document.getElementById("operatorDisplayName").value.trim() || ROLE_CONFIG[activeRole].label).toUpperCase();
   const newKey = `${gpCode}__${activeRole}_${Date.now()}_${extraSeq++}`;
 
   entries[newKey] = {
     _isExtra: true, _justAdded: true, gpCode, createdAt: Date.now(),
     pvtg: (primaryRec.pvtg || "").toUpperCase(),
-    operator: "", stationId: "", operatorId: "", mobile: "", location: "", distance: "",
-    modifiedBy: activeRole, modifiedByName: dispName, modifiedAt: new Date().toISOString()
+    operator: "", stationId: "", operatorId: "", mobile: "", location: "", distance: "", locked: false,
+    modifiedBy: activeRole, modifiedByName: getCurrentUserLabel(), modifiedAt: new Date().toISOString()
   };
 
   persistData();
   queueRowPush(newKey, false);
+  logActivity("ADD_EXTRA_OP", gpCode, gpRow[3], "नया अतिरिक्त ऑपरेटर रो जोड़ा गया");
   updateStats();
   renderTable();
 
@@ -1709,15 +3085,15 @@ function addOperatorRowForGp(gpCode, openInModal = false) {
 function removeExtraRow(rowKey) {
   if (!isExtraKey(rowKey)) return;
   const rec = entries[rowKey];
+  if (rec && rec.locked && activeRole !== "admin") { showToast("🔒 यह पंक्ति Admin द्वारा लॉक है!"); return; }
   const gpCode = getGpCodeFromRowKey(rowKey);
   const gpName = GP_BY_CODE[gpCode] ? GP_BY_CODE[gpCode][3] : gpCode;
 
-  if (isRowFilled(rec, rowKey)) {
-    if (!confirm(`क्या आप वाकई "${gpName}" की यह अतिरिक्त ऑपरेटर पंक्ति हटाना चाहते हैं?`)) return;
-  }
+  if (isRowFilled(rec, rowKey) && !confirm(`क्या आप वाकई "${gpName}" की यह अतिरिक्त ऑपरेटर पंक्ति हटाना चाहते हैं?`)) return;
   delete entries[rowKey];
   persistData();
   queueRowPush(rowKey, true);
+  logActivity("DELETE_EXTRA_OP", gpCode, gpName, `अतिरिक्त ऑपरेटर (${(rec && rec.operator) || "-"}) हटाया गया`);
   updateStats();
   renderTable();
   showToast("अतिरिक्त ऑपरेटर पंक्ति हटा दी गई");
@@ -1726,7 +3102,6 @@ function removeExtraRow(rowKey) {
 function getStationMasterData(stationId, excludeRowKey = "") {
   const st = String(stationId || "").trim().toUpperCase();
   if (!st) return null;
-
   const custom = customStationMaster[st] || null;
   const preset = STATION_MASTER_PRESET[st] || null;
 
@@ -1758,8 +3133,7 @@ function learnStationMasterFromRow(rowKey) {
   const rec = entries[rowKey];
   if (!rec || !rec.stationId) return;
   const st = rec.stationId.trim().toUpperCase();
-  if (!st) return;
-  if (!(rec.operator || rec.operatorId || rec.mobile || rec.location)) return;
+  if (!st || !(rec.operator || rec.operatorId || rec.mobile || rec.location)) return;
 
   const prev = customStationMaster[st] || STATION_MASTER_PRESET[st] || {};
   const next = {
@@ -1779,7 +3153,7 @@ function learnStationMasterFromRow(rowKey) {
   }
 }
 
-/* ---------------- GP / Block / LGD Code Manager (Admin Only) ---------------- */
+/* ---------------- GP / Block / LGD Code Manager ---------------- */
 function openGpManagerModal(preselectCode = null) {
   if (activeRole !== "admin") return;
   resetGpManagerForm();
@@ -1800,10 +3174,7 @@ function editGpFromFormModal() {
 function resetGpManagerForm() {
   editingGpOldCode = null;
   document.getElementById("gpFormBoxTitle").textContent = "➕ नई ग्राम पंचायत / नया ब्लॉक जोड़ें";
-  document.getElementById("gm_block").value = "";
-  document.getElementById("gm_code").value = "";
-  document.getElementById("gm_gp").value = "";
-  document.getElementById("gm_sno").value = "";
+  ["gm_block", "gm_code", "gm_gp", "gm_sno"].forEach(id => { document.getElementById(id).value = ""; });
   document.getElementById("gmSaveBtn").textContent = "➕ पंचायत जोड़ें";
   document.getElementById("gmCancelEditBtn").style.display = "none";
 }
@@ -1827,7 +3198,6 @@ function saveGpMasterItem() {
   const code = document.getElementById("gm_code").value.trim().toUpperCase();
   const gp = document.getElementById("gm_gp").value.trim().toUpperCase();
   const snoInput = parseInt(document.getElementById("gm_sno").value, 10);
-
   if (!block || !code || !gp) { alert("कृपया Block, LGD Code और Gram Panchayat Name तीनों भरें।"); return; }
 
   if (editingGpOldCode) {
@@ -1851,14 +3221,14 @@ function saveGpMasterItem() {
     } else if (entries[code]) queueRowPush(code, false);
 
     saveGpsList(); pushConfigToCloud(); renderGpManagerList(); updateStats(); renderTable();
-    showToast(`पंचायत अपडेट हो गई: ${gp} (${code})`); resetGpManagerForm();
+    showToast(`पंचायत अपडेट हो गई: ${gp}`); resetGpManagerForm();
   } else {
     if (GP_BY_CODE[code]) { alert(`LGD Code "${code}" पहले से मौजूद है!`); return; }
     const sameBlockMax = gpsList.filter(r => r[1].toLowerCase() === block.toLowerCase()).reduce((mx, r) => Math.max(mx, r[0]), 0);
     const sno = (!isNaN(snoInput) && snoInput > 0) ? snoInput : (sameBlockMax + 1);
     gpsList.push([sno, block, code, gp]);
     saveGpsList(); pushConfigToCloud(); renderGpManagerList(); updateStats(); renderTable();
-    showToast(`नई पंचायत जुड़ गई: ${gp} (${block})`); resetGpManagerForm();
+    showToast(`नई पंचायत जुड़ गई: ${gp}`); resetGpManagerForm();
   }
 }
 
@@ -1887,7 +3257,7 @@ function renderGpManagerList() {
   const q = document.getElementById("gmSearch").value.trim().toLowerCase(), blk = document.getElementById("gmBlockFilter").value;
   const filtered = gpsList.filter(([sno, block, code, gp]) => (blk === "ALL" || block === blk) && (!q || `${sno} ${block} ${code} ${gp}`.toLowerCase().includes(q)));
   const box = document.getElementById("gpManagerList");
-  if (filtered.length === 0) { box.innerHTML = `<div style="padding:16px; text-align:center; color:#64748b;">कोई पंचायत नहीं मिली।</div>`; return; }
+  if (!filtered.length) { box.innerHTML = `<div style="padding:16px; text-align:center; color:#64748b;">कोई पंचायत नहीं मिली।</div>`; return; }
   box.innerHTML = filtered.slice(0, 300).map(([sno, block, code, gp]) => `
     <div class="snapshot-item">
       <span><strong>${sno}.</strong> ${esc(gp)} <span style="color:#475569;">(${esc(block)} | Code: <code>${esc(code)}</code>)</span></span>
@@ -1896,7 +3266,7 @@ function renderGpManagerList() {
         <button class="btn-mini del" onclick="deleteGpItem('${escAttr(code)}')">🗑️ Delete</button>
       </span>
     </div>
-  `).join("") + (filtered.length > 300 ? `<div style="padding:8px; text-align:center; color:#64748b; font-size:11.5px;">अधिक देखने के लिए सर्च करें (${filtered.length} कुल)</div>` : "");
+  `).join("");
 }
 
 function resetDefaultGps() {
@@ -1906,11 +3276,10 @@ function resetDefaultGps() {
   showToast("डिफ़ॉल्ट 471 पंचायतें वापस आ गईं");
 }
 
-/* ---------------- Shared Excel Helpers & Dropdown List Manager Excel Import/Export ---------------- */
+/* ---------------- Excel Helpers & Import/Export ---------------- */
 function downloadSampleExcelTemplate() {
-  const headers = ["New Station Id", "Operator Name", "Operator Id", "Mobile Number", "Kendra Location"];
   const sample = [
-    headers,
+    ["New Station Id", "Operator Name", "Operator Id", "Mobile Number", "Kendra Location"],
     ["54263", "LAXMI KANT NIRMALKAR", "2084_S_LAXMIKANT", "9424137277", "TEHSIL OFFICE RENGAKHAR KALA"],
     ["54264", "CHHABILAL PATEL", "CHHBP_GOVKBDM", "9981337681", "GRAM PANCHAYAT BHAVAN BHONDA"]
   ];
@@ -1918,23 +3287,13 @@ function downloadSampleExcelTemplate() {
 }
 
 function exportStationMasterExcel() {
-  const allStations = sortUniqueUpper([
-    ...Object.keys(STATION_MASTER_PRESET),
-    ...Object.keys(customStationMaster),
-    ...dropdownLists.stationId
-  ]);
-  const headers = ["New Station Id", "Operator Name", "Operator Id", "Mobile Number", "Kendra Location"];
-  const matrix = [headers];
+  const allStations = sortUniqueUpper([...Object.keys(STATION_MASTER_PRESET), ...Object.keys(customStationMaster), ...dropdownLists.stationId]);
+  const matrix = [["New Station Id", "Operator Name", "Operator Id", "Mobile Number", "Kendra Location"]];
   for (const st of allStations) {
     const m = getStationMasterData(st, "") || {};
     matrix.push([st, m.operator || "", m.operatorId || "", m.mobile || "", m.location || ""]);
   }
-  exportAoaAsExcel(
-    matrix,
-    `Dropdown_Station_Master_${new Date().toISOString().slice(0, 10)}.xlsx`,
-    "STATION_MASTER",
-    [{ wch: 16 }, { wch: 28 }, { wch: 22 }, { wch: 16 }, { wch: 36 }]
-  );
+  exportAoaAsExcel(matrix, `Dropdown_Station_Master_${new Date().toISOString().slice(0, 10)}.xlsx`, "STATION_MASTER", [{ wch: 16 }, { wch: 28 }, { wch: 22 }, { wch: 16 }, { wch: 36 }]);
   showToast(`${allStations.length} Station ID का Excel निकल गया`);
 }
 
@@ -1948,10 +3307,7 @@ function exportAoaAsExcel(matrix, filename, sheetName, cols) {
   } else {
     const csv = matrix.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = filename.replace(/\.xlsx$/i, ".csv");
-    a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename.replace(/\.xlsx$/i, ".csv"); a.click();
   }
 }
 
@@ -1990,9 +3346,7 @@ async function readExcelFileToAoa(file) {
     const buf = await file.arrayBuffer();
     const wb = XLSX.read(buf, { type: "array" });
     return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "" });
-  } else if (ext === "csv") {
-    return parseCsvRowsFallback(await file.text());
-  }
+  } else if (ext === "csv") return parseCsvRowsFallback(await file.text());
   throw new Error("ऑफलाइन होने के कारण .xlsx पढ़ने वाली लाइब्रेरी लोड नहीं हुई। कृपया Excel को .csv में Save करके इम्पोर्ट करें।");
 }
 
@@ -2007,7 +3361,6 @@ function detectHeaderRow(aoa) {
   return { headerIdx, colMap };
 }
 
-// Excel Import specifically inside Dropdown List Manager (Strictly prevents duplicate entries!)
 async function importManagerExcel() {
   const file = document.getElementById("mgrExcelFile").files[0];
   if (!file) { alert("कृपया पहले Excel (.xlsx / .xls) या .csv फाइल चुनें।"); return; }
@@ -2015,70 +3368,36 @@ async function importManagerExcel() {
   try {
     const aoa = await readExcelFileToAoa(file);
     if (!aoa || aoa.length < 2) { alert("Excel फाइल खाली है।"); return; }
-
     const { headerIdx, colMap } = detectHeaderRow(aoa);
     if (colMap.stationId < 0 && colMap.operator < 0 && colMap.operatorId < 0 && colMap.mobile < 0 && colMap.location < 0) {
-      alert("सही कॉलम हेडर नहीं मिले!\nकृपया ये हेडर रखें:\nNew Station Id | Operator Name | Operator Id | Mobile Number | Kendra Location");
+      alert("सही कॉलम हेडर नहीं मिले!\nNew Station Id | Operator Name | Operator Id | Mobile Number | Kendra Location");
       return;
     }
 
     const skipExisting = document.getElementById("mgrSkipExistingStation").checked;
     const getVal = (row, idx) => (idx >= 0 && row[idx] !== undefined && row[idx] !== null) ? String(row[idx]).trim().replace(/\s+/g, " ").toUpperCase() : "";
-
     const seenInFile = new Set();
     let totalRows = 0, addedNew = 0, updatedExisting = 0, skippedDuplicates = 0;
-
-    // Track previous counts of individual dropdown items to count newly added unique items
-    const prevOpSet = new Set(dropdownLists.operator);
-    const prevIdSet = new Set(dropdownLists.operatorId);
-    const prevMobSet = new Set(dropdownLists.mobile);
-    const prevLocSet = new Set(dropdownLists.location);
 
     for (let i = headerIdx + 1; i < aoa.length; i++) {
       const r = aoa[i];
       if (!r || r.every(c => String(c || "").trim() === "")) continue;
       totalRows++;
-
-      const st = getVal(r, colMap.stationId);
-      const operator = getVal(r, colMap.operator);
-      const operatorId = getVal(r, colMap.operatorId);
-      const mobile = getVal(r, colMap.mobile);
-      const location = getVal(r, colMap.location);
-
-      // Deduplicate individual dropdown values automatically via Set (sortUniqueUpper on save)
+      const st = getVal(r, colMap.stationId), operator = getVal(r, colMap.operator), operatorId = getVal(r, colMap.operatorId), mobile = getVal(r, colMap.mobile), location = getVal(r, colMap.location);
       if (operator) dropdownLists.operator.push(operator);
       if (operatorId) dropdownLists.operatorId.push(operatorId);
       if (mobile) dropdownLists.mobile.push(mobile);
       if (location) dropdownLists.location.push(location);
 
       if (st) {
-        if (seenInFile.has(st)) {
-          skippedDuplicates++;
-          continue;
-        }
+        if (seenInFile.has(st)) { skippedDuplicates++; continue; }
         seenInFile.add(st);
-
-        const existingMaster = customStationMaster[st] || STATION_MASTER_PRESET[st] || null;
-        if (existingMaster) {
-          if (skipExisting) {
-            skippedDuplicates++;
-          } else {
-            const isSame =
-              (existingMaster.operator || "") === (operator || existingMaster.operator || "") &&
-              (existingMaster.operatorId || "") === (operatorId || existingMaster.operatorId || "") &&
-              (existingMaster.mobile || "") === (mobile || existingMaster.mobile || "") &&
-              (existingMaster.location || "") === (location || existingMaster.location || "");
-            if (isSame) {
-              skippedDuplicates++;
-            } else {
-              customStationMaster[st] = {
-                operator: operator || existingMaster.operator || "",
-                operatorId: operatorId || existingMaster.operatorId || "",
-                mobile: mobile || existingMaster.mobile || "",
-                location: location || existingMaster.location || ""
-              };
-              updatedExisting++;
-            }
+        const ex = customStationMaster[st] || STATION_MASTER_PRESET[st] || null;
+        if (ex) {
+          if (skipExisting) skippedDuplicates++;
+          else {
+            customStationMaster[st] = { operator: operator || ex.operator || "", operatorId: operatorId || ex.operatorId || "", mobile: mobile || ex.mobile || "", location: location || ex.location || "" };
+            updatedExisting++;
           }
         } else {
           dropdownLists.stationId.push(st);
@@ -2088,31 +3407,14 @@ async function importManagerExcel() {
       }
     }
 
-    saveDropdownLists();
-    saveCustomStationMaster();
-    pushConfigToCloud();
-    renderManagerList();
-
-    const newOpCount = dropdownLists.operator.filter(x => !prevOpSet.has(x)).length;
-    const newIdCount = dropdownLists.operatorId.filter(x => !prevIdSet.has(x)).length;
-    const newMobCount = dropdownLists.mobile.filter(x => !prevMobSet.has(x)).length;
-    const newLocCount = dropdownLists.location.filter(x => !prevLocSet.has(x)).length;
-
+    saveDropdownLists(); saveCustomStationMaster(); pushConfigToCloud(); renderManagerList(); renderOperatorDashboard();
     const box = document.getElementById("mgrExcelResult");
     box.style.display = "block";
-    box.innerHTML = `
-      <strong>✅ ड्रॉपडाउन Excel Import पूर्ण (डुप्लिकेट सुरक्षा सहित):</strong><br>
-      • कुल पढ़ी गई पंक्तियाँ: <b>${totalRows}</b><br>
-      • नए Station ID जुड़े: <b>${addedNew}</b> | अपडेट हुए: <b>${updatedExisting}</b> | डुप्लिकेट छोड़े गए (Skipped): <b>${skippedDuplicates}</b><br>
-      • अन्य ड्रॉपडाउन में नए आइटम: Name (+<b>${newOpCount}</b>), ID (+<b>${newIdCount}</b>), Mobile (+<b>${newMobCount}</b>), Location (+<b>${newLocCount}</b>)
-    `;
+    box.innerHTML = `<strong>✅ ड्रॉपडाउन Excel Import पूर्ण:</strong> कुल पंक्तियाँ: <b>${totalRows}</b> | नए Station ID: <b>${addedNew}</b> | अपडेट: <b>${updatedExisting}</b> | डुप्लिकेट छोड़े: <b>${skippedDuplicates}</b>`;
     showToast(`Import पूर्ण: ${addedNew} नए जुड़े, ${skippedDuplicates} डुप्लिकेट छोड़े गए`);
-  } catch (err) {
-    alert("Excel Import त्रुटि: " + err.message);
-  }
+  } catch (err) { alert("Excel Import त्रुटि: " + err.message); }
 }
 
-/* ---------------- Main Toolbar Excel Import Modal (Admin Only) ---------------- */
 function openExcelImportModal() {
   if (activeRole !== "admin") return;
   document.getElementById("excelImportFile").value = "";
@@ -2122,20 +3424,17 @@ function openExcelImportModal() {
 
 async function processExcelImport() {
   const file = document.getElementById("excelImportFile").files[0];
-  if (!file) { alert("कृपया पहले एक Excel (.xlsx / .xls) या .csv फाइल चुनें।"); return; }
+  if (!file) { alert("कृपया पहले एक Excel या .csv फाइल चुनें।"); return; }
 
   try {
     const aoa = await readExcelFileToAoa(file);
     if (!aoa || aoa.length < 2) { alert("Excel फाइल खाली है।"); return; }
-
     const { headerIdx, colMap } = detectHeaderRow(aoa);
-    if (colMap.operator < 0 && colMap.stationId < 0 && colMap.operatorId < 0 && colMap.mobile < 0 && colMap.location < 0) {
-      alert("Excel में कॉलम हेडर नहीं मिले!"); return;
-    }
+    if (colMap.operator < 0 && colMap.stationId < 0 && colMap.operatorId < 0 && colMap.mobile < 0 && colMap.location < 0) { alert("Excel में कॉलम हेडर नहीं मिले!"); return; }
 
     createSnapshot(false);
     const allowMultiOp = document.getElementById("excelMultiOpAdd").checked;
-    const dispName = (document.getElementById("operatorDisplayName").value.trim() || ROLE_CONFIG[activeRole].label).toUpperCase();
+    const dispName = getCurrentUserLabel();
     let rowsRead = 0, stationsAdded = 0, duplicatesSkipped = 0, gpRowsUpdated = 0, gpExtraAdded = 0;
     const changedKeys = [], seenStations = new Set();
     const getVal = (row, idx) => (idx >= 0 && row[idx] !== undefined && row[idx] !== null) ? String(row[idx]).trim().replace(/\s+/g, " ").toUpperCase() : "";
@@ -2158,23 +3457,14 @@ async function processExcelImport() {
       if (location) dropdownLists.location.push(location);
 
       if (stationId && (operator || operatorId || mobile || location)) {
-        if (seenStations.has(stationId)) {
-          if (!code && !gpName) duplicatesSkipped++;
-        } else {
+        if (!seenStations.has(stationId)) {
           seenStations.add(stationId);
           const prev = customStationMaster[stationId] || STATION_MASTER_PRESET[stationId];
-          if (prev && (prev.operator || "") === operator && (prev.operatorId || "") === operatorId && (prev.mobile || "") === mobile && (prev.location || "") === location) {
-            if (!code && !gpName) duplicatesSkipped++;
-          } else {
-            customStationMaster[stationId] = {
-              operator: operator || (prev && prev.operator) || "",
-              operatorId: operatorId || (prev && prev.operatorId) || "",
-              mobile: mobile || (prev && prev.mobile) || "",
-              location: location || (prev && prev.location) || ""
-            };
+          if (!prev || prev.operator !== operator || prev.operatorId !== operatorId || prev.mobile !== mobile || prev.location !== location) {
+            customStationMaster[stationId] = { operator: operator || (prev && prev.operator) || "", operatorId: operatorId || (prev && prev.operatorId) || "", mobile: mobile || (prev && prev.mobile) || "", location: location || (prev && prev.location) || "" };
             stationsAdded++;
-          }
-        }
+          } else if (!code && !gpName) duplicatesSkipped++;
+        } else if (!code && !gpName) duplicatesSkipped++;
       }
 
       let targetCode = null;
@@ -2185,35 +3475,29 @@ async function processExcelImport() {
       }
 
       if (targetCode && (operator || stationId || operatorId || mobile || location || pvtg || distance)) {
-        const existingPrimary = entries[targetCode];
-        if (!existingPrimary || !isRowFilled(existingPrimary, targetCode)) {
-          entries[targetCode] = { pvtg: pvtg || "", operator, stationId, operatorId, mobile, location, distance, modifiedBy: activeRole, modifiedByName: dispName, modifiedAt: new Date().toISOString() };
+        const ex = entries[targetCode];
+        if (!ex || !isRowFilled(ex, targetCode)) {
+          entries[targetCode] = { pvtg: pvtg || "", operator, stationId, operatorId, mobile, location, distance, locked: false, modifiedBy: activeRole, modifiedByName: dispName, modifiedAt: new Date().toISOString() };
           gpRowsUpdated++; changedKeys.push(targetCode);
-        } else if (
-          existingPrimary.operator === operator &&
-          existingPrimary.stationId === stationId &&
-          existingPrimary.operatorId === operatorId
-        ) {
+        } else if (ex.operator === operator && ex.stationId === stationId && ex.operatorId === operatorId) {
           duplicatesSkipped++;
-        } else if (allowMultiOp && ((operator && existingPrimary.operator !== operator) || (operatorId && existingPrimary.operatorId !== operatorId) || (stationId && existingPrimary.stationId !== stationId))) {
-          const dupExtra = Object.entries(entries).some(([k, v]) => k.startsWith(targetCode + "__") && v.operator === operator && v.stationId === stationId && v.operatorId === operatorId);
-          if (dupExtra) {
-            duplicatesSkipped++;
-          } else {
+        } else if (allowMultiOp && ((operator && ex.operator !== operator) || (operatorId && ex.operatorId !== operatorId) || (stationId && ex.stationId !== stationId))) {
+          const dupEx = Object.entries(entries).some(([k, v]) => k.startsWith(targetCode + "__") && v.operator === operator && v.stationId === stationId && v.operatorId === operatorId);
+          if (dupEx) duplicatesSkipped++;
+          else {
             const newKey = `${targetCode}__${activeRole}_${Date.now()}_${extraSeq++}`;
-            entries[newKey] = { _isExtra: true, gpCode: targetCode, createdAt: Date.now(), pvtg: pvtg || existingPrimary.pvtg || "", operator, stationId, operatorId, mobile, location, distance, modifiedBy: activeRole, modifiedByName: dispName, modifiedAt: new Date().toISOString() };
+            entries[newKey] = { _isExtra: true, gpCode: targetCode, createdAt: Date.now(), pvtg: pvtg || ex.pvtg || "", operator, stationId, operatorId, mobile, location, distance, locked: false, modifiedBy: activeRole, modifiedByName: dispName, modifiedAt: new Date().toISOString() };
             gpExtraAdded++; changedKeys.push(newKey);
           }
         } else {
-          const cur = entries[targetCode];
-          if (pvtg && !cur.pvtg) cur.pvtg = pvtg;
-          if (operator && !cur.operator) cur.operator = operator;
-          if (stationId && !cur.stationId) cur.stationId = stationId;
-          if (operatorId && !cur.operatorId) cur.operatorId = operatorId;
-          if (mobile && !cur.mobile) cur.mobile = mobile;
-          if (location && !cur.location) cur.location = location;
-          if (distance && !cur.distance) cur.distance = distance;
-          cur.modifiedAt = new Date().toISOString();
+          if (pvtg && !ex.pvtg) ex.pvtg = pvtg;
+          if (operator && !ex.operator) ex.operator = operator;
+          if (stationId && !ex.stationId) ex.stationId = stationId;
+          if (operatorId && !ex.operatorId) ex.operatorId = operatorId;
+          if (mobile && !ex.mobile) ex.mobile = mobile;
+          if (location && !ex.location) ex.location = location;
+          if (distance && !ex.distance) ex.distance = distance;
+          ex.modifiedAt = new Date().toISOString();
           gpRowsUpdated++; changedKeys.push(targetCode);
         }
       }
@@ -2221,19 +3505,23 @@ async function processExcelImport() {
 
     saveDropdownLists(); saveCustomStationMaster(); persistData();
     changedKeys.forEach(k => queueRowPush(k, false));
-    pushConfigToCloud(); updateStats(); renderTable();
+    pushConfigToCloud();
+    logActivity("EXCEL_IMPORT", "-", file.name, `Rows: ${rowsRead}, Stations: ${stationsAdded}, GP Updated: ${gpRowsUpdated}, Extra: ${gpExtraAdded}`);
+    updateStats(); renderTable();
 
     const box = document.getElementById("excelImportResult");
     box.style.display = "block";
-    box.innerHTML = `<strong>✅ Excel Import व Live Sync पूर्ण!</strong><br>• पढ़ी गई पंक्तियाँ: <b>${rowsRead}</b> | नए/अपडेट स्टेशन: <b>${stationsAdded}</b> | डुप्लिकेट छोड़े गए: <b>${duplicatesSkipped}</b><br>${(gpRowsUpdated || gpExtraAdded) ? `• मुख्य टेबल अपडेट: <b>${gpRowsUpdated}</b> | नई अतिरिक्त रो: <b>${gpExtraAdded}</b>` : ""}`;
-    showToast(`Excel Import पूर्ण (${duplicatesSkipped} डुप्लिकेट छोड़े गए)`);
-  } catch (err) {
-    alert("Excel पढ़ने में त्रुटि: " + err.message);
-  }
+    box.innerHTML = `<strong>✅ Excel Import पूर्ण!</strong> पढ़ी गई पंक्तियाँ: <b>${rowsRead}</b> | स्टेशन अपडेट: <b>${stationsAdded}</b> | डुप्लिकेट छोड़े: <b>${duplicatesSkipped}</b> | टेबल अपडेट: <b>${gpRowsUpdated}</b> | अतिरिक्त रो: <b>${gpExtraAdded}</b>`;
+    showToast(`Excel Import पूर्ण`);
+  } catch (err) { alert("Excel पढ़ने में त्रुटि: " + err.message); }
 }
 
 /* ---------------- Searchable Alphabetical Dropdown Popover ---------------- */
 function openComboPopover(btnEl, field, mode, rowKey = null) {
+  if (mode === "table" && rowKey && entries[rowKey] && entries[rowKey].locked && activeRole !== "admin") {
+    showToast("🔒 यह पंक्ति Admin द्वारा लॉक है!");
+    return;
+  }
   const wrap = btnEl.closest(".combo-wrap");
   const inputEl = wrap ? wrap.querySelector("input") : null;
   if (!inputEl) return;
@@ -2282,10 +3570,7 @@ function renderComboItems() {
   }) : baseList;
 
   const container = document.getElementById("comboItemsList");
-  if (filtered.length === 0) {
-    container.innerHTML = `<div style="padding:12px; text-align:center; color:#64748b; font-size:12px;">कोई आइटम नहीं मिला। नीचे से नया जोड़ें!</div>`;
-    return;
-  }
+  if (!filtered.length) { container.innerHTML = `<div style="padding:12px; text-align:center; color:#64748b; font-size:12px;">कोई आइटम नहीं मिला। नीचे से नया जोड़ें!</div>`; return; }
 
   container.innerHTML = filtered.map(item => {
     const safeJs = escAttr(item);
@@ -2317,6 +3602,7 @@ function selectComboItem(val) {
   if (field === "stationId") {
     if (mode === "table" && rowKey) handleTableStationId(rowKey, inputEl, true, true);
     else if (mode === "modal") autoFillModalByStationId(true, true);
+    else if (mode === "bulk") autoFillBulkByStationId(true, true);
     closeComboPopover();
     return;
   }
@@ -2332,6 +3618,7 @@ function selectComboItem(val) {
     updateField(rowKey, field, val);
     learnStationMasterFromRow(rowKey);
     syncSameStationEmptyFields(rowKey, field);
+    scheduleRowSaveLog(rowKey);
   }
   closeComboPopover();
 }
@@ -2347,9 +3634,7 @@ function addItemFromPopover() {
     saveDropdownLists();
     pushConfigToCloud();
     showToast(`"${val}" लिस्ट में जुड़ गया`);
-  } else {
-    showToast(`"${val}" पहले से लिस्ट में मौजूद है`);
-  }
+  } else showToast(`"${val}" पहले से लिस्ट में मौजूद है`);
   inp.value = "";
   renderComboItems();
   selectComboItem(val);
@@ -2377,7 +3662,7 @@ function renameDropdownItem(field, oldVal) {
     for (const [rk, rec] of Object.entries(entries)) {
       if ((rec[field] || "") === oldVal) { rec[field] = newVal; rec.modifiedAt = new Date().toISOString(); queueRowPush(rk, false); }
     }
-    persistData(); renderTable();
+    persistData(); updateStats(); renderTable();
   }
 
   pushConfigToCloud();
@@ -2400,13 +3685,11 @@ function deleteDropdownItem(field, val) {
   showToast(`"${val}" लिस्ट से हट गया`);
 }
 
-/* ---------------- List & New Station Master Manager Modal (Admin Only) ---------------- */
+/* ---------------- List & Station Master Manager ---------------- */
 function openListManagerModal(tab = "stationId") {
   if (activeRole !== "admin") return;
   managerActiveTab = tab;
-  document.getElementById("mgrSearch").value = "";
-  document.getElementById("mgrAddInput").value = "";
-  document.getElementById("mgrExcelFile").value = "";
+  ["mgrSearch", "mgrAddInput", "mgrExcelFile"].forEach(id => { document.getElementById(id).value = ""; });
   document.getElementById("mgrExcelResult").style.display = "none";
   clearStationMasterForm();
   switchManagerTab(tab);
@@ -2445,12 +3728,10 @@ function saveStationMasterFromManager() {
   const operatorId = document.getElementById("sm_operatorId").value.trim().toUpperCase();
   const mobile = document.getElementById("sm_mobile").value.trim().toUpperCase();
   const location = document.getElementById("sm_location").value.trim().toUpperCase();
-
   if (!st) { alert("कृपया NEW STATION ID जरूर लिखें।"); return; }
 
   customStationMaster[st] = { operator, operatorId, mobile, location };
   saveCustomStationMaster();
-
   dropdownLists.stationId.push(st);
   if (operator) dropdownLists.operator.push(operator);
   if (operatorId) dropdownLists.operatorId.push(operatorId);
@@ -2458,10 +3739,10 @@ function saveStationMasterFromManager() {
   if (location) dropdownLists.location.push(location);
   saveDropdownLists();
   pushConfigToCloud();
-
   clearStationMasterForm();
   renderManagerList();
-  showToast(`Station ID "${st}" व उसका पूरा विवरण सेव हो गया!`);
+  renderOperatorDashboard();
+  showToast(`Station ID "${st}" सेव हो गया!`);
 }
 
 function renderManagerList() {
@@ -2477,7 +3758,7 @@ function renderManagerList() {
   }) : list;
 
   const box = document.getElementById("mgrListContainer");
-  if (filtered.length === 0) { box.innerHTML = `<div style="padding:16px; text-align:center; color:#64748b;">कोई आइटम नहीं मिला।</div>`; return; }
+  if (!filtered.length) { box.innerHTML = `<div style="padding:16px; text-align:center; color:#64748b;">कोई आइटम नहीं मिला।</div>`; return; }
 
   box.innerHTML = filtered.map((item, idx) => {
     const safeJs = escAttr(item);
@@ -2486,14 +3767,11 @@ function renderManagerList() {
     if (managerActiveTab === "stationId") {
       const m = getStationMasterData(item, "");
       if (m) sub = `<br><span style="font-size:11px; color:#475569;">${esc([m.operator, m.operatorId, m.mobile, m.location].filter(Boolean).join(" | "))}</span>`;
-      editBtn = `<button class="btn-mini" onclick="editStationMasterItem('${safeJs}')">✏️ Edit Details</button>` + editBtn;
+      editBtn = `<button class="btn-mini" onclick="editStationMasterItem('${safeJs}')">✏️ Edit</button>` + editBtn;
     }
     return `<div class="snapshot-item">
       <span><strong>${idx + 1}.</strong> ${esc(item)}${sub}</span>
-      <span class="btn-group">
-        ${editBtn}
-        <button class="btn-mini del" onclick="deleteDropdownItem('${managerActiveTab}','${safeJs}')">🗑️ Delete</button>
-      </span>
+      <span class="btn-group">${editBtn}<button class="btn-mini del" onclick="deleteDropdownItem('${managerActiveTab}','${safeJs}')">🗑️</button></span>
     </div>`;
   }).join("");
 }
@@ -2502,25 +3780,16 @@ function addFromManager() {
   const inp = document.getElementById("mgrAddInput");
   const val = inp.value.trim().replace(/\s+/g, " ").toUpperCase();
   if (!val) return;
-  if (dropdownLists[managerActiveTab].includes(val)) {
-    showToast(`"${val}" पहले से लिस्ट में मौजूद है (डुप्लिकेट नहीं जुड़ेगा)`);
-    inp.value = "";
-    return;
-  }
+  if (dropdownLists[managerActiveTab].includes(val)) { showToast(`"${val}" पहले से मौजूद है`); inp.value = ""; return; }
   dropdownLists[managerActiveTab].push(val);
-  saveDropdownLists();
-  pushConfigToCloud();
-  inp.value = "";
-  renderManagerList();
+  saveDropdownLists(); pushConfigToCloud(); inp.value = ""; renderManagerList();
   showToast(`"${val}" लिस्ट में जुड़ गया`);
 }
 
 function resetDefaultDropdownList() {
   if (!confirm(`क्या आप "${LIST_LABELS[managerActiveTab]}" की डिफ़ॉल्ट लिस्ट वापस लाना चाहते हैं?`)) return;
   dropdownLists[managerActiveTab] = sortUniqueUpper(DEFAULT_DROPDOWN_LISTS[managerActiveTab]);
-  saveDropdownLists();
-  pushConfigToCloud();
-  renderManagerList();
+  saveDropdownLists(); pushConfigToCloud(); renderManagerList();
   showToast("डिफ़ॉल्ट लिस्ट वापस आ गई");
 }
 
@@ -2530,7 +3799,24 @@ function flashAutofilled(el) {
   setTimeout(() => el.classList.remove("autofilled-flash"), 1400);
 }
 
+/* ---------------- Table Navigation & Field Updates ---------------- */
+function handleTableKeyNav(e, rowKey, colName) {
+  if (document.getElementById("comboPopover").classList.contains("open")) return;
+  if (e.key !== "Enter" && e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  e.preventDefault();
+  const tr = document.getElementById(`row_${rowKey}`);
+  if (!tr) return;
+  const targetTr = (e.key === "ArrowUp") ? tr.previousElementSibling : tr.nextElementSibling;
+  if (!targetTr) return;
+  const targetInp = targetTr.querySelector(`[data-col="${colName}"]`);
+  if (targetInp && !targetInp.disabled) {
+    targetInp.focus();
+    if (targetInp.select) targetInp.select();
+  }
+}
+
 function handleTableStationId(rowKey, el, isCommit = false, forceOverwrite = false) {
+  if (entries[rowKey] && entries[rowKey].locked && activeRole !== "admin") return;
   forceUpperCase(el);
   const stVal = el.value.trim().toUpperCase();
   updateField(rowKey, "stationId", stVal);
@@ -2577,6 +3863,7 @@ function handleTableStationId(rowKey, el, isCommit = false, forceOverwrite = fal
     tr.dataset.autoStation = stVal;
     if (isCommit || forceOverwrite || !prevAutoStation) {
       showToast(`STATION ID "${stVal}" से NAME, ID, MOBILE NO. व LOCATION ऑटो-फिल हो गए`);
+      scheduleRowSaveLog(rowKey);
     }
   }
 }
@@ -2590,7 +3877,7 @@ function syncSameStationEmptyFields(sourceRowKey, field) {
 
   let syncedCount = 0;
   for (const [k, rec] of Object.entries(entries)) {
-    if (k === sourceRowKey) continue;
+    if (k === sourceRowKey || (rec.locked && activeRole !== "admin")) continue;
     if ((rec.stationId || "").trim().toUpperCase() === st && !rec[field]) {
       rec[field] = val;
       rec.modifiedAt = new Date().toISOString();
@@ -2610,15 +3897,14 @@ function syncSameStationEmptyFields(sourceRowKey, field) {
       }
     }
   }
-
-  if (syncedCount > 0) {
-    persistData();
-    updateStats();
-    showToast(`समान STATION ID "${st}" वाली ${syncedCount} अन्य पंक्तियों में भी डेटा ऑटो-फिल हो गया`);
-  }
+  if (syncedCount > 0) { persistData(); updateStats(); showToast(`समान STATION ID "${st}" वाली ${syncedCount} अन्य पंक्तियों में भी डेटा भरा गया`); }
 }
 
 function updateField(rowKey, field, value) {
+  if (entries[rowKey] && entries[rowKey].locked && activeRole !== "admin") {
+    showToast("🔒 यह पंक्ति Admin द्वारा लॉक है!");
+    return;
+  }
   if (!entries[rowKey]) {
     entries[rowKey] = isExtraKey(rowKey) ? { _isExtra: true, gpCode: getGpCodeFromRowKey(rowKey), createdAt: Date.now() } : {};
   }
@@ -2626,9 +3912,8 @@ function updateField(rowKey, field, value) {
   entries[rowKey][field] = cleanVal;
   if (cleanVal && entries[rowKey]._justAdded) delete entries[rowKey]._justAdded;
 
-  const dispName = (document.getElementById("operatorDisplayName").value.trim() || ROLE_CONFIG[activeRole].label).toUpperCase();
   entries[rowKey].modifiedBy = activeRole;
-  entries[rowKey].modifiedByName = dispName;
+  entries[rowKey].modifiedByName = getCurrentUserLabel();
   entries[rowKey].modifiedAt = new Date().toISOString();
 
   if (!isExtraKey(rowKey) && !isRowFilled(entries[rowKey], rowKey)) {
@@ -2641,6 +3926,7 @@ function updateField(rowKey, field, value) {
   persistData();
   updateRowVisual(rowKey);
   updateStats();
+  scheduleRowSaveLog(rowKey);
 }
 
 function persistData() {
@@ -2657,8 +3943,14 @@ function updateRowVisual(rowKey) {
   const tr = document.getElementById(`row_${rowKey}`);
   if (!tr) return;
   const rec = entries[rowKey];
-  if (isRowFilled(rec, rowKey)) tr.classList.add("row-filled");
-  else tr.classList.remove("row-filled");
+  if (isRowFilled(rec, rowKey)) {
+    tr.classList.add("row-filled");
+    tr.classList.remove("row-pending");
+  } else {
+    tr.classList.remove("row-filled");
+    tr.classList.add("row-pending");
+  }
+  tr.classList.toggle("row-locked", !!(rec && rec.locked));
 
   const badgeCell = tr.querySelector(".entry-badge-cell");
   if (badgeCell) badgeCell.innerHTML = renderEntryBadge(rec, rowKey);
@@ -2670,16 +3962,20 @@ function updateRowVisual(rowKey) {
 }
 
 function renderEntryBadge(rec, rowKey = "") {
-  if (!rec || !isRowFilled(rec, rowKey)) return `<span class="badge b-empty">खाली</span>`;
-  if (rec.modifiedBy === "op1") return `<span class="badge b-op1" title="${esc(rec.modifiedByName || '')}">OP 1</span>`;
-  if (rec.modifiedBy === "op2") return `<span class="badge b-op2" title="${esc(rec.modifiedByName || '')}">OP 2</span>`;
-  return `<span class="badge b-admin" title="${esc(rec.modifiedByName || '')}">ADMIN</span>`;
+  if (!rec || !isRowFilled(rec, rowKey)) return `<span class="badge b-pending-red">⚠️ छूटा / खाली</span>`;
+  let b = "";
+  if (rec.modifiedBy === "op1") b = `<span class="badge b-op1" title="${esc(rec.modifiedByName || '')}">OP 1</span>`;
+  else if (rec.modifiedBy === "op2") b = `<span class="badge b-op2" title="${esc(rec.modifiedByName || '')}">OP 2</span>`;
+  else b = `<span class="badge b-admin" title="${esc(rec.modifiedByName || '')}">ADMIN</span>`;
+  if (rec.locked) b += `<br><span class="badge b-lock">🔒 LOCKED</span>`;
+  return b;
 }
 
 function getFilteredRows() {
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
   const blk = document.getElementById("blockFilter").value;
   const st = document.getElementById("statusFilter").value;
+  const df = document.getElementById("distFilter").value;
   const pv = document.getElementById("pvtgFilter").value;
 
   return getAllDisplayRows().filter(row => {
@@ -2690,9 +3986,19 @@ function getFilteredRows() {
     if (st === "FILLED" && !filled && !rec._justAdded) return false;
     if (st === "PENDING" && filled) return false;
     if (st === "MULTI" && row.totalOpsForGp < 2) return false;
+    if (st === "LOCKED" && !rec.locked) return false;
     if (st === "op1" && (!filled || rec.modifiedBy !== "op1")) return false;
     if (st === "op2" && (!filled || rec.modifiedBy !== "op2")) return false;
     if (st === "admin" && (!filled || rec.modifiedBy !== "admin")) return false;
+
+    if (df !== "ALL") {
+      const km = parseDistanceKm(rec.distance);
+      if (df === "ZERO" && km !== 0) return false;
+      if (df === "NEAR" && (km === null || km <= 0 || km >= 10)) return false;
+      if (df === "FAR" && (km === null || km < 10)) return false;
+      if (df === "EMPTY" && (!filled || (rec.distance || "").trim() !== "")) return false;
+    }
+
     if (pv !== "ALL" && (rec.pvtg || "") !== pv) return false;
 
     if (q) {
@@ -2719,18 +4025,23 @@ function renderTable() {
   for (const row of slice) {
     const { rowKey, gpCode, isExtra, opNum, sno, block, code, gp } = row;
     const rec = entries[rowKey] || {};
-    const filledCls = isRowFilled(rec, rowKey) ? "row-filled" : "";
+    const filled = isRowFilled(rec, rowKey);
+    const isLocked = !!rec.locked;
+    const lockDis = (isLocked && activeRole !== "admin") ? "disabled" : "";
+    const ddHide = lockDis ? 'style="display:none;"' : "";
+    const filledCls = filled ? "row-filled" : "row-pending";
+    const lockCls = isLocked ? "row-locked" : "";
     const extraCls = isExtra ? "row-extra" : "";
     const mobInvalid = (rec.mobile && !/^\d{10}$/.test(rec.mobile)) ? "invalid" : "";
     const opBadge = isExtra ? `<span class="badge b-extra">OP #${opNum}</span>` : "";
 
-    html += `<tr id="row_${rowKey}" class="${extraCls} ${filledCls}">
+    html += `<tr id="row_${rowKey}" class="${extraCls} ${filledCls} ${lockCls}">
       <td><strong>${sno}</strong>${opBadge}</td>
       <td>${esc(block)}</td>
       <td><code>${esc(code)}</code></td>
-      <td><strong>${esc(gp)}</strong></td>
+      <td class="gp-name-cell"><strong>${esc(gp)}</strong><span class="missed-pill no-print">छूटा हुआ</span></td>
       <td>
-        <select onchange="updateField('${rowKey}','pvtg',this.value)">
+        <select data-col="pvtg" ${lockDis} onchange="updateField('${rowKey}','pvtg',this.value)" onkeydown="handleTableKeyNav(event,'${rowKey}','pvtg')">
           <option value="" ${!rec.pvtg ? "selected" : ""}>-- चुनें --</option>
           <option value="YES" ${rec.pvtg === "YES" ? "selected" : ""}>YES</option>
           <option value="NO" ${rec.pvtg === "NO" ? "selected" : ""}>NO</option>
@@ -2739,66 +4050,73 @@ function renderTable() {
       </td>
       <td>
         <div class="combo-wrap">
-          <input type="text" class="upper-input inp-operator" value="${esc(rec.operator || "")}" placeholder="ऑपरेटर नाम"
+          <input type="text" data-col="operator" ${lockDis} class="upper-input inp-operator" value="${esc(rec.operator || "")}" placeholder="ऑपरेटर नाम"
+            onkeydown="handleTableKeyNav(event,'${rowKey}','operator')"
             oninput="forceUpperCase(this); document.getElementById('row_${rowKey}').dataset.opAutofilled='0'; updateField('${rowKey}','operator',this.value)"
             onchange="learnStationMasterFromRow('${rowKey}'); syncSameStationEmptyFields('${rowKey}','operator')" />
-          <button type="button" class="dd-btn" onclick="openComboPopover(this, 'operator', 'table', '${rowKey}')">▾</button>
+          <button type="button" class="dd-btn" ${ddHide} onclick="openComboPopover(this, 'operator', 'table', '${rowKey}')">▾</button>
         </div>
         <span class="print-val pv-operator">${esc(rec.operator || "")}</span>
       </td>
       <td>
         <div class="combo-wrap">
-          <input type="text" class="upper-input inp-stationId" value="${esc(rec.stationId || "")}" placeholder="STATION ID"
+          <input type="text" data-col="stationId" ${lockDis} class="upper-input inp-stationId" value="${esc(rec.stationId || "")}" placeholder="STATION ID"
+            onkeydown="handleTableKeyNav(event,'${rowKey}','stationId')"
             oninput="handleTableStationId('${rowKey}', this, false, false)"
             onchange="handleTableStationId('${rowKey}', this, true, false); learnStationMasterFromRow('${rowKey}')" />
-          <button type="button" class="dd-btn" onclick="openComboPopover(this, 'stationId', 'table', '${rowKey}')">▾</button>
+          <button type="button" class="dd-btn" ${ddHide} onclick="openComboPopover(this, 'stationId', 'table', '${rowKey}')">▾</button>
         </div>
         <span class="print-val pv-stationId">${esc(rec.stationId || "")}</span>
       </td>
       <td>
         <div class="combo-wrap">
-          <input type="text" class="upper-input inp-operatorId" value="${esc(rec.operatorId || "")}" placeholder="OPERATOR ID"
+          <input type="text" data-col="operatorId" ${lockDis} class="upper-input inp-operatorId" value="${esc(rec.operatorId || "")}" placeholder="OPERATOR ID"
+            onkeydown="handleTableKeyNav(event,'${rowKey}','operatorId')"
             oninput="forceUpperCase(this); document.getElementById('row_${rowKey}').dataset.opidAutofilled='0'; updateField('${rowKey}','operatorId',this.value)"
             onchange="learnStationMasterFromRow('${rowKey}'); syncSameStationEmptyFields('${rowKey}','operatorId')" />
-          <button type="button" class="dd-btn" onclick="openComboPopover(this, 'operatorId', 'table', '${rowKey}')">▾</button>
+          <button type="button" class="dd-btn" ${ddHide} onclick="openComboPopover(this, 'operatorId', 'table', '${rowKey}')">▾</button>
         </div>
         <span class="print-val pv-operatorId">${esc(rec.operatorId || "")}</span>
       </td>
       <td>
         <div class="combo-wrap">
-          <input type="text" maxlength="10" class="upper-input inp-mobile ${mobInvalid}" value="${esc(rec.mobile || "")}" placeholder="10 अंक"
+          <input type="text" data-col="mobile" ${lockDis} maxlength="10" class="upper-input inp-mobile ${mobInvalid}" value="${esc(rec.mobile || "")}" placeholder="10 अंक"
+            onkeydown="handleTableKeyNav(event,'${rowKey}','mobile')"
             oninput="forceUpperCase(this); document.getElementById('row_${rowKey}').dataset.mobAutofilled='0'; this.classList.toggle('invalid', this.value.trim() !== '' && !/^\\d{10}$/.test(this.value.trim())); updateField('${rowKey}','mobile',this.value)"
             onchange="learnStationMasterFromRow('${rowKey}'); syncSameStationEmptyFields('${rowKey}','mobile')" />
-          <button type="button" class="dd-btn" onclick="openComboPopover(this, 'mobile', 'table', '${rowKey}')">▾</button>
+          <button type="button" class="dd-btn" ${ddHide} onclick="openComboPopover(this, 'mobile', 'table', '${rowKey}')">▾</button>
         </div>
         <span class="print-val pv-mobile">${esc(rec.mobile || "")}</span>
       </td>
       <td>
         <div class="combo-wrap">
-          <input type="text" class="upper-input inp-location" value="${esc(rec.location || "")}" placeholder="केंद्र लोकेशन"
+          <input type="text" data-col="location" ${lockDis} class="upper-input inp-location" value="${esc(rec.location || "")}" placeholder="केंद्र लोकेशन"
+            onkeydown="handleTableKeyNav(event,'${rowKey}','location')"
             oninput="forceUpperCase(this); document.getElementById('row_${rowKey}').dataset.locAutofilled='0'; updateField('${rowKey}','location',this.value)"
             onchange="learnStationMasterFromRow('${rowKey}'); syncSameStationEmptyFields('${rowKey}','location')" />
-          <button type="button" class="dd-btn" onclick="openComboPopover(this, 'location', 'table', '${rowKey}')">▾</button>
+          <button type="button" class="dd-btn" ${ddHide} onclick="openComboPopover(this, 'location', 'table', '${rowKey}')">▾</button>
         </div>
         <span class="print-val pv-location">${esc(rec.location || "")}</span>
       </td>
       <td>
-        <input type="text" class="upper-input inp-distance" value="${esc(rec.distance || "")}" placeholder="KM"
+        <input type="text" data-col="distance" ${lockDis} class="upper-input inp-distance" value="${esc(rec.distance || "")}" placeholder="KM"
+          onkeydown="handleTableKeyNav(event,'${rowKey}','distance')"
           oninput="forceUpperCase(this); updateField('${rowKey}','distance',this.value)" />
         <span class="print-val pv-distance">${esc(rec.distance || "")}</span>
       </td>
       <td class="meta-col no-print entry-badge-cell">${renderEntryBadge(rec, rowKey)}</td>
       <td class="action-col no-print">
         <div class="row-actions">
-          <button class="btn-mini add" title="इसी ग्राम पंचायत में एक और ऑपरेटर जोड़ें" onclick="addOperatorRowForGp('${gpCode}', false)">➕ Add</button>
+          <button class="btn-mini add" title="इसी ग्राम पंचायत में एक और ऑपरेटर जोड़ें" onclick="addOperatorRowForGp('${gpCode}', false)">➕</button>
           <button class="btn-mini" title="फॉर्म में खोलें" onclick="openFormModal('${rowKey}')">📝</button>
-          ${isExtra ? `<button class="btn-mini del" title="हटाएं" onclick="removeExtraRow('${rowKey}')">🗑️</button>` : ""}
+          ${activeRole === "admin" ? `<button class="btn-mini ${isLocked ? 'locked' : ''}" title="${isLocked ? 'अनलॉक करें' : 'लॉक करें'}" onclick="toggleRowLock('${rowKey}')">${isLocked ? '🔒' : '🔓'}</button>` : ""}
+          ${isExtra && !lockDis ? `<button class="btn-mini del" title="हटाएं" onclick="removeExtraRow('${rowKey}')">🗑️</button>` : ""}
         </div>
       </td>
     </tr>`;
   }
 
-  if (slice.length === 0) html = `<tr><td colspan="13" style="text-align:center; padding:24px; color:#64748b;">कोई ग्राम पंचायत नहीं मिली।</td></tr>`;
+  if (!slice.length) html = `<tr><td colspan="13" style="text-align:center; padding:24px; color:#64748b;">कोई ग्राम पंचायत नहीं मिली।</td></tr>`;
   tbody.innerHTML = html;
   document.getElementById("pageInfo").textContent =
     `दिखा रहे हैं ${filtered.length ? start + 1 : 0} - ${Math.min(start + pageSize, filtered.length)} (कुल फिल्टर पंक्तियाँ: ${filtered.length}) | पेज ${currentPage} / ${totalPages}`;
@@ -2815,17 +4133,21 @@ function changePage(delta) {
 function updateStats() {
   const totalGps = gpsList.length;
   const allRows = getAllDisplayRows();
-  let filledGps = 0, totalFilledEntries = 0, pvtgYes = 0, pvtgNo = 0, op1 = 0, op2 = 0, adm = 0;
-  const gpFilledSet = new Set();
+  let filledGps = 0, totalFilledEntries = 0, pvtgYes = 0, pvtgNo = 0, op1 = 0, op2 = 0, adm = 0, lockedCount = 0;
+  const gpFilledSet = new Set(), dist0Set = new Set(), distFarSet = new Set();
 
   for (const row of allRows) {
     const rec = entries[row.rowKey];
     if (isRowFilled(rec, row.rowKey)) {
       totalFilledEntries++;
       gpFilledSet.add(row.gpCode);
+      if (rec.locked) lockedCount++;
       if (rec.modifiedBy === "op1") op1++;
       else if (rec.modifiedBy === "op2") op2++;
       else adm++;
+      const km = parseDistanceKm(rec.distance);
+      if (km === 0) dist0Set.add(row.gpCode);
+      if (km !== null && km >= 10) distFarSet.add(row.gpCode);
     }
     if (!row.isExtra && rec) {
       if (rec.pvtg === "YES") pvtgYes++;
@@ -2833,15 +4155,29 @@ function updateStats() {
     }
   }
   filledGps = gpFilledSet.size;
+  const pendingCount = totalGps - filledGps;
 
   document.getElementById("statTotal").textContent = totalGps;
-  document.getElementById("statTotalRows").textContent = `कुल पंक्तियाँ: ${allRows.length} (अतिरिक्त ऑपरेटर: ${allRows.length - totalGps})`;
+  document.getElementById("statTotalRows").textContent = `कुल पंक्तियाँ: ${allRows.length} (अतिरिक्त: ${allRows.length - totalGps})`;
   document.getElementById("statFilled").textContent = filledGps;
-  document.getElementById("statPending").textContent = totalGps - filledGps;
+  document.getElementById("statPending").textContent = pendingCount;
+  const btnPending = document.getElementById("btnPendingCount");
+  if (btnPending) btnPending.textContent = pendingCount;
   document.getElementById("statPercent").textContent = `${totalGps ? ((filledGps / totalGps) * 100).toFixed(1) : "0.0"}% पूर्ण | कुल एंट्री: ${totalFilledEntries}`;
+  document.getElementById("statDistFar").textContent = distFarSet.size;
+  document.getElementById("statDistZero").textContent = `0 KM (केंद्र यहीं): ${dist0Set.size}`;
   document.getElementById("statPvtg").textContent = pvtgYes;
-  document.getElementById("statPvtgNo").textContent = `NO: ${pvtgNo}`;
+  document.getElementById("statPvtgNo").textContent = `NO: ${pvtgNo} | 🔒 लॉक: ${lockedCount}`;
   document.getElementById("statSources").textContent = `Op1: ${op1} | Op2: ${op2} | Adm: ${adm}`;
+
+  const errCount = getValidationErrors().length;
+  const btnErr = document.getElementById("btnErrCount");
+  if (btnErr) btnErr.textContent = errCount;
+
+  renderBlockProgress();
+  renderOperatorDashboard();
+  if (document.getElementById("pendingModal").classList.contains("open")) renderPendingModalList();
+  if (document.getElementById("errorCheckModal").classList.contains("open")) renderErrorCheckList();
 }
 
 /* ---------------- Modal Form Entry ---------------- */
@@ -2853,9 +4189,12 @@ function openFormModal(rowKey) {
   const [sno, block, , gp] = gpRow;
   const rec = entries[rowKey] || {};
   const extraTag = isExtraKey(rowKey) ? " [अतिरिक्त ऑपरेटर पंक्ति]" : "";
+  const isLockedForUser = !!(rec.locked && activeRole !== "admin");
 
   document.getElementById("formModalTitle").textContent = `${gp} (${block})${extraTag}`;
   document.getElementById("formModalMeta").textContent = `S.No.: ${sno} | Local Body Code: ${gpCode}`;
+  document.getElementById("formModalLockNotice").style.display = isLockedForUser ? "block" : "none";
+
   document.getElementById("m_pvtg").value = (rec.pvtg || "").toUpperCase();
   document.getElementById("m_stationId").value = (rec.stationId || "").toUpperCase();
   document.getElementById("m_operator").value = (rec.operator || "").toUpperCase();
@@ -2863,6 +4202,13 @@ function openFormModal(rowKey) {
   document.getElementById("m_mobile").value = (rec.mobile || "").toUpperCase();
   document.getElementById("m_location").value = (rec.location || "").toUpperCase();
   document.getElementById("m_distance").value = (rec.distance || "").toUpperCase();
+
+  ["m_pvtg", "m_stationId", "m_operator", "m_operatorId", "m_mobile", "m_location", "m_distance"].forEach(id => {
+    document.getElementById(id).disabled = isLockedForUser;
+  });
+  document.querySelectorAll("#formModal .dd-btn").forEach(b => { b.style.display = isLockedForUser ? "none" : "inline-flex"; });
+  document.getElementById("m_btnSave").disabled = isLockedForUser;
+  document.getElementById("m_btnSaveNext").disabled = isLockedForUser;
 
   document.getElementById("m_stationId").dataset.autoStation = (rec.stationId || "").toUpperCase();
   document.getElementById("formModal").classList.add("open");
@@ -2889,14 +4235,18 @@ function autoFillModalByStationId(isCommit, forceOverwrite = false) {
 
   if (filled) {
     stInput.dataset.autoStation = st;
-    if (isCommit || forceOverwrite || !prevAuto) showToast(`STATION ID "${st}" से NAME, ID, MOBILE NO. व KENDRA LOCATION भर गए`);
+    if (isCommit || forceOverwrite || !prevAuto) showToast(`STATION ID "${st}" से विवरण भर गए`);
   }
 }
 
 function saveModalForm(closeAfter = false) {
   if (!currentModalRowKey) return;
   const rowKey = currentModalRowKey;
+  const existing = entries[rowKey] || {};
+  if (existing.locked && activeRole !== "admin") { showToast("🔒 यह पंक्ति लॉक है!"); return; }
+
   const gpCode = getGpCodeFromRowKey(rowKey);
+  const gpName = GP_BY_CODE[gpCode] ? GP_BY_CODE[gpCode][3] : gpCode;
   const pvtg = document.getElementById("m_pvtg").value.trim().toUpperCase();
   const stationId = document.getElementById("m_stationId").value.trim().toUpperCase();
   const operator = document.getElementById("m_operator").value.trim().toUpperCase();
@@ -2905,21 +4255,20 @@ function saveModalForm(closeAfter = false) {
   const location = document.getElementById("m_location").value.trim().toUpperCase();
   const distance = document.getElementById("m_distance").value.trim().toUpperCase();
 
-  const existing = entries[rowKey] || {};
-  const dispName = (document.getElementById("operatorDisplayName").value.trim() || ROLE_CONFIG[activeRole].label).toUpperCase();
-
   if (!isExtraKey(rowKey) && !pvtg && !stationId && !operator && !operatorId && !mobile && !location && !distance) {
     delete entries[rowKey];
     queueRowPush(rowKey, true);
+    logActivity("CLEAR_FORM", gpCode, gpName, "फॉर्म द्वारा डेटा साफ़ किया गया");
   } else {
     entries[rowKey] = {
       ...(isExtraKey(rowKey) ? { _isExtra: true, gpCode, createdAt: existing.createdAt || Date.now() } : {}),
-      pvtg, operator, stationId, operatorId, mobile, location, distance,
-      modifiedBy: activeRole, modifiedByName: dispName, modifiedAt: new Date().toISOString()
+      pvtg, operator, stationId, operatorId, mobile, location, distance, locked: !!existing.locked,
+      modifiedBy: activeRole, modifiedByName: getCurrentUserLabel(), modifiedAt: new Date().toISOString()
     };
     learnStationMasterFromRow(rowKey);
     queueRowPush(rowKey, false);
     ["operator", "operatorId", "mobile", "location"].forEach(f => syncSameStationEmptyFields(rowKey, f));
+    logActivity("SAVE_FORM", gpCode, gpName, `Op: ${operator || "-"}, STN: ${stationId || "-"}, Dist: ${distance || "-"}`);
   }
   persistData();
   updateStats();
@@ -2931,12 +4280,12 @@ function saveModalForm(closeAfter = false) {
 function saveModalAndAddOperator() {
   if (!currentModalRowKey) return;
   const gpCode = getGpCodeFromRowKey(currentModalRowKey);
-  saveModalForm(false);
+  if (!(entries[currentModalRowKey] && entries[currentModalRowKey].locked && activeRole !== "admin")) saveModalForm(false);
   addOperatorRowForGp(gpCode, true);
 }
 
 function saveModalAndNext(step) {
-  saveModalForm(false);
+  if (!(entries[currentModalRowKey] && entries[currentModalRowKey].locked && activeRole !== "admin")) saveModalForm(false);
   const filtered = getFilteredRows();
   const idx = filtered.findIndex(r => r.rowKey === currentModalRowKey);
   const nextIdx = idx + step;
@@ -2946,12 +4295,11 @@ function saveModalAndNext(step) {
 
 /* ---------------- Backup, Snapshots & Restore ---------------- */
 function buildBackupPayload() {
-  const dispName = (document.getElementById("operatorDisplayName").value.trim() || ROLE_CONFIG[activeRole].label).toUpperCase();
   const cleanEntries = normalizeAllEntriesUpper(entries);
   let filledCount = 0;
   for (const [k, rec] of Object.entries(cleanEntries)) if (isRowFilled(rec, k)) filledCount++;
   return {
-    app: "GP_AADHAAR_MASTER", version: 9, role: activeRole, operatorDisplayName: dispName,
+    app: "GP_AADHAAR_MASTER", version: 10, role: activeRole, operatorDisplayName: getCurrentUserLabel(),
     exportedAt: new Date().toISOString(), filledCount, gpsList, dropdownLists, customStationMaster, entries: cleanEntries
   };
 }
@@ -2960,11 +4308,10 @@ function downloadBackup(isAuto = false) {
   const payload = buildBackupPayload();
   const ts = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
   const safeName = (payload.operatorDisplayName || activeRole).replace(/[^a-zA-Z0-9_-]/g, "_");
-  const filename = `GP_Backup_${activeRole}_${safeName}_${ts}.json`;
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = filename;
+  a.download = `GP_Backup_${activeRole}_${safeName}_${ts}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
   showToast(isAuto ? `ऑटो-बैकअप फाइल डाउनलोड हुई` : `बैकअप डाउनलोड हो गया (${payload.filledCount} पंक्तियाँ)`);
@@ -2978,22 +4325,23 @@ function startAutoSnapshotTimer() {
 }
 
 function createSnapshot(manual = false) {
-  const snaps = JSON.parse(localStorage.getItem(getSnapshotKey()) || "[]");
+  const snaps = safeJsonGet(getSnapshotKey(), []);
   const payload = buildBackupPayload();
   snaps.unshift({ id: Date.now(), timeStr: new Date().toLocaleString("hi-IN"), filledCount: payload.filledCount, entries: payload.entries });
   if (snaps.length > 12) snaps.pop();
   localStorage.setItem(getSnapshotKey(), JSON.stringify(snaps));
   updateSnapshotCount();
-  if (manual) showToast("स्नैपशॉट सेव हो गया");
+  if (manual) showToast("⚡ स्नैपशॉट सेव हो गया");
 }
 
 function updateSnapshotCount() {
-  const snaps = JSON.parse(localStorage.getItem(getSnapshotKey()) || "[]");
-  document.getElementById("snapCount").textContent = snaps.length;
+  const snaps = safeJsonGet(getSnapshotKey(), []);
+  const el = document.getElementById("snapCount");
+  if (el) el.textContent = Array.isArray(snaps) ? snaps.length : 0;
 }
 
 function openSnapshotModal() {
-  const snaps = JSON.parse(localStorage.getItem(getSnapshotKey()) || "[]");
+  const snaps = safeJsonGet(getSnapshotKey(), []);
   const list = document.getElementById("snapshotList");
   list.innerHTML = snaps.length ? snaps.map(s => `
     <div class="snapshot-item">
@@ -3005,15 +4353,14 @@ function openSnapshotModal() {
 }
 
 function restoreSnapshot(id) {
-  const snaps = JSON.parse(localStorage.getItem(getSnapshotKey()) || "[]");
+  const snaps = safeJsonGet(getSnapshotKey(), []);
   const snap = snaps.find(s => s.id === id);
   if (!snap || !confirm(`क्या आप ${snap.timeStr} का स्नैपशॉट रिस्टोर करना चाहते हैं?`)) return;
   entries = normalizeAllEntriesUpper(snap.entries || {});
   persistData();
   for (const rk of Object.keys(entries)) queueRowPush(rk, false);
-  updateStats();
-  renderTable();
-  closeModal("snapshotModal");
+  logActivity("RESTORE_SNAP", "-", "-", `Snapshot: ${snap.timeStr}`);
+  updateStats(); renderTable(); closeModal("snapshotModal");
   showToast("स्नैपशॉट रिस्टोर व सिंक हो गया");
 }
 
@@ -3027,7 +4374,7 @@ function openRestoreModal() {
 async function processRestoreFiles() {
   const files = Array.from(document.getElementById("restoreFilesInput").files || []);
   const mode = document.getElementById("restoreMode").value;
-  if (files.length === 0) { alert("कृपया कम से कम एक .json बैकअप फाइल चुनें।"); return; }
+  if (!files.length) { alert("कृपया कम से कम एक .json बैकअप फाइल चुनें।"); return; }
   if (mode === "replace" && files.length > 1) { alert("Full Replace मोड में केवल एक फाइल चुनें।"); return; }
 
   createSnapshot(false);
@@ -3048,7 +4395,8 @@ async function processRestoreFiles() {
       }
       if (d.dropdownLists) { ALL_LIST_KEYS.forEach(k => { if (Array.isArray(d.dropdownLists[k])) dropdownLists[k] = sortUniqueUpper(d.dropdownLists[k]); }); saveDropdownLists(); }
       if (d.customStationMaster) { customStationMaster = d.customStationMaster; saveCustomStationMaster(); }
-      persistData(); updateStats(); renderTable();
+      persistData(); logActivity("REPLACE_BACKUP", "-", parsedBackups[0].fileName, "Full Replace");
+      updateStats(); renderTable();
       if (getCloudUrl()) await pushAllToCloudNow();
       document.getElementById("mergeResultBox").style.display = "block";
       document.getElementById("mergeResultBox").innerHTML = `✅ <b>Full Replace पूर्ण!</b>`;
@@ -3082,7 +4430,7 @@ async function processRestoreFiles() {
         } else {
           const exTime = new Date(existing.modifiedAt || 0).getTime(), inTime = new Date(incoming.modifiedAt || 0).getTime();
           if (inTime > exTime) {
-            const merged = { ...(isExtraKey(rowKey) ? { _isExtra: true, gpCode: incoming.gpCode || getGpCodeFromRowKey(rowKey), createdAt: existing.createdAt || incoming.createdAt || Date.now() } : {}), modifiedBy: incoming.modifiedBy, modifiedByName: incoming.modifiedByName, modifiedAt: incoming.modifiedAt };
+            const merged = { ...(isExtraKey(rowKey) ? { _isExtra: true, gpCode: incoming.gpCode || getGpCodeFromRowKey(rowKey), createdAt: existing.createdAt || incoming.createdAt || Date.now() } : {}), locked: !!(existing.locked || incoming.locked), modifiedBy: incoming.modifiedBy, modifiedByName: incoming.modifiedByName, modifiedAt: incoming.modifiedAt };
             allFields.forEach(f => { merged[f] = incoming[f] || existing[f] || ""; });
             entries[rowKey] = merged; updatedByLatest++; fileUsed++; changedKeys.add(rowKey);
           } else {
@@ -3098,15 +4446,14 @@ async function processRestoreFiles() {
     saveGpsList(); saveDropdownLists(); saveCustomStationMaster(); persistData();
     changedKeys.forEach(k => queueRowPush(k, false));
     pushConfigToCloud();
+    logActivity("MERGE_BACKUP", "-", `${files.length} Files`, `New: ${addedCount}, Updated: ${updatedByLatest}`);
     updateStats(); renderTable();
 
     const box = document.getElementById("mergeResultBox");
     box.style.display = "block";
     box.innerHTML = `<strong>✅ Smart Merge पूर्ण!</strong><br>${perFileSummary.join("<br>")}<hr style="border:none;border-top:1px solid #86efac;margin:6px 0;">नई पंक्तियाँ: <b>${addedCount}</b> | अपडेट: <b>${updatedByLatest}</b> | अधूरे कॉलम पूर्ण: <b>${filledMissingFields}</b>`;
     showToast("मर्ज पूर्ण!");
-  } catch (err) {
-    alert("रिस्टोर त्रुटि: " + err.message);
-  }
+  } catch (err) { alert("रिस्टोर त्रुटि: " + err.message); }
 }
 
 function clearCurrentRoleData() {
@@ -3115,13 +4462,13 @@ function clearCurrentRoleData() {
   createSnapshot(false);
   entries = {};
   persistData();
+  logActivity("RESET_DATA", "ALL", "ALL", "Admin द्वारा सारा डेटा रीसेट किया गया");
   if (getCloudUrl()) pushAllToCloudNow();
-  updateStats();
-  renderTable();
+  updateStats(); renderTable();
   showToast("डेटा रीसेट हो गया");
 }
 
-/* ---------------- Print, PDF & Excel Export ---------------- */
+/* ---------------- Print, Summary PDF & Excel Export ---------------- */
 function getExportRows() {
   const scope = document.getElementById("exportScope").value;
   const source = scope === "FILTERED" ? getFilteredRows() : getAllDisplayRows();
@@ -3146,12 +4493,12 @@ function printTable() {
   closeComboPopover();
   document.getElementById("pageSize").value = "9999";
   if (scope === "ALL") {
-    const b = document.getElementById("blockFilter").value, s = document.getElementById("statusFilter").value, p = document.getElementById("pvtgFilter").value, q = document.getElementById("searchInput").value;
-    document.getElementById("blockFilter").value = "ALL"; document.getElementById("statusFilter").value = "ALL"; document.getElementById("pvtgFilter").value = "ALL"; document.getElementById("searchInput").value = "";
+    const b = document.getElementById("blockFilter").value, s = document.getElementById("statusFilter").value, d = document.getElementById("distFilter").value, p = document.getElementById("pvtgFilter").value, q = document.getElementById("searchInput").value;
+    document.getElementById("blockFilter").value = "ALL"; document.getElementById("statusFilter").value = "ALL"; document.getElementById("distFilter").value = "ALL"; document.getElementById("pvtgFilter").value = "ALL"; document.getElementById("searchInput").value = "";
     renderTable();
     document.getElementById("printMetaInfo").textContent = `रोल: ${ROLE_CONFIG[activeRole].label} | दिनांक: ${new Date().toLocaleString("hi-IN")} | कुल पंक्तियाँ: ${totalDisplay}`;
     window.print();
-    document.getElementById("blockFilter").value = b; document.getElementById("statusFilter").value = s; document.getElementById("pvtgFilter").value = p; document.getElementById("searchInput").value = q;
+    document.getElementById("blockFilter").value = b; document.getElementById("statusFilter").value = s; document.getElementById("distFilter").value = d; document.getElementById("pvtgFilter").value = p; document.getElementById("searchInput").value = q;
   } else {
     renderTable();
     document.getElementById("printMetaInfo").textContent = `रोल: ${ROLE_CONFIG[activeRole].label} | दिनांक: ${new Date().toLocaleString("hi-IN")} | फिल्टर रिपोर्ट`;
@@ -3188,7 +4535,6 @@ function exportExcel() {
     tableHtml += "</table></body></html>";
     const blob = new Blob([tableHtml], { type: "application/vnd.ms-excel" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `GP_Aadhaar_Report_${activeRole}_${ts}.xls`; a.click();
-    showToast("ऑफलाइन Excel (.xls) फाइल डाउनलोड हो गई");
   }
 }
 
@@ -3197,28 +4543,65 @@ function exportPDF() {
   if (window.jspdf && window.jspdf.jsPDF) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
-    doc.setFontSize(13);
-    doc.text("Gram Panchayat & Aadhaar Kendra Report (Kabirdham)", 30, 28);
-    doc.setFontSize(8.5);
-    doc.text(`Role: ${ROLE_CONFIG[activeRole].label} | Generated: ${new Date().toLocaleString("en-IN")} | Total Rows: ${rows.length}`, 30, 42);
 
-    const head = [["S.No.", "Block", "LGD Code", "Gram Panchayat", "PVTG", "Aadhaar Operator Name", "Station ID", "Operator ID", "Mobile", "Kendra Location", "Distance"]];
-    const body = rows.map(r => [r.sno, r.block, r.code, r.gp, r.pvtg, r.operator, r.stationId, r.operatorId, r.mobile, r.location, r.distance]);
+    const blkStats = getBlockWiseStats();
+    const opGroups = getOperatorDashboardGroups("ALL", false);
+    const totalGps = gpsList.length;
+    const pendCount = getPendingPanchayats().length;
+    const filledCount = totalGps - pendCount;
+    const pct = totalGps ? ((filledCount / totalGps) * 100).toFixed(1) : "0.0";
+
+    doc.setFontSize(16);
+    doc.text("District Kabirdham - Gram Panchayat Aadhaar Kendra Coverage Report", 30, 34);
+    doc.setFontSize(9.5);
+    doc.text(`Generated By: ${ROLE_CONFIG[activeRole].label} (${getCurrentUserLabel()}) | Date: ${new Date().toLocaleString("en-IN")}`, 30, 50);
+    doc.text(`Overall Progress: ${filledCount} / ${totalGps} Gram Panchayats Completed (${pct}%) | Pending: ${pendCount} | Active Operators: ${opGroups.length}`, 30, 64);
+
+    doc.setFontSize(11);
+    doc.text("1. Block-wise Coverage & Distance Summary", 30, 88);
+    doc.autoTable({
+      head: [["Block", "Total GP", "Completed", "Pending", "Completion %", "0 KM (At GP)", "10+ KM (Camp Needed)"]],
+      body: blkStats.map(b => [b.block, b.total, b.filled, b.pending, b.pct + "%", b.dist0, b.dist10Plus]),
+      startY: 94,
+      styles: { fontSize: 8.5, cellPadding: 4 },
+      headStyles: { fillColor: [30, 58, 138], textColor: 255, fontStyle: "bold" },
+      margin: { left: 30, right: 30 }
+    });
+
+    const afterBlkY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 18 : 220;
+    doc.setFontSize(11);
+    doc.text("2. Operator-wise Assigned Gram Panchayats Summary", 30, afterBlkY);
+    doc.autoTable({
+      head: [["#", "Operator Name", "Station ID(s)", "Mobile No.", "Assigned GPs"]],
+      body: opGroups.length ? opGroups.map((g, i) => [i + 1, g.name, Array.from(g.stationIds).join(", ") || "-", Array.from(g.mobiles).join(", ") || "-", g.rows.length]) : [["-", "No active operator entries yet", "-", "-", 0]],
+      startY: afterBlkY + 6,
+      styles: { fontSize: 8, cellPadding: 3.5 },
+      headStyles: { fillColor: [15, 118, 110], textColor: 255, fontStyle: "bold" },
+      margin: { left: 30, right: 30 }
+    });
+
+    doc.addPage();
+    doc.setFontSize(13);
+    doc.text("Detailed Gram Panchayat & Aadhaar Operator List (Kabirdham)", 30, 28);
+    doc.setFontSize(8.5);
+    doc.text(`Total Rows: ${rows.length}`, 30, 42);
 
     doc.autoTable({
-      head, body, startY: 50,
+      head: [["S.No.", "Block", "LGD Code", "Gram Panchayat", "PVTG", "Aadhaar Operator Name", "Station ID", "Operator ID", "Mobile", "Kendra Location", "Distance"]],
+      body: rows.map(r => [r.sno, r.block, r.code, r.gp, r.pvtg, r.operator, r.stationId, r.operatorId, r.mobile, r.location, r.distance]),
+      startY: 50,
       styles: { fontSize: 6.8, cellPadding: 2.5, overflow: "linebreak" },
       headStyles: { fillColor: [30, 41, 59], textColor: 255, fontStyle: "bold" },
       alternateRowStyles: { fillColor: [248, 250, 252] },
       margin: { left: 20, right: 20, top: 26, bottom: 22 },
-      didDrawPage: (data) => {
+      didDrawPage: () => {
         const pageCount = doc.internal.getNumberOfPages();
         doc.setFontSize(7.5);
-        doc.text(`Page ${data.pageNumber} of ${pageCount}`, doc.internal.pageSize.getWidth() - 75, doc.internal.pageSize.getHeight() - 10);
+        doc.text(`Page ${doc.internal.getCurrentPageInfo().pageNumber} of ${pageCount}`, doc.internal.pageSize.getWidth() - 75, doc.internal.pageSize.getHeight() - 10);
       }
     });
-    doc.save(`GP_Aadhaar_Report_${activeRole}_${new Date().toISOString().slice(0, 10)}.pdf`);
-    showToast("PDF फाइल डाउनलोड हो गई");
+    doc.save(`GP_Aadhaar_Summary_Report_${activeRole}_${new Date().toISOString().slice(0, 10)}.pdf`);
+    showToast("Summary PDF फाइल डाउनलोड हो गई");
   } else {
     alert("PDF लाइब्रेरी लोड नहीं हुई। खुलने वाले प्रिंट बॉक्स में 'Save as PDF' चुनें।");
     printTable();
