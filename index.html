@@ -136,6 +136,30 @@
     .prog-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #22c55e); border-radius: 999px; transition: width 0.3s ease; }
     .block-prog-meta { font-size: 11px; color: #475569; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 
+    /* Distance Slab Cards */
+    .dist-slab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .dist-slab-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 9px 11px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: left;
+    }
+    .dist-slab-card:hover { border-color: #0f766e; background: #f0fdfa; transform: translateY(-1px); }
+    .dist-slab-card.active { border-color: #0f766e; background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; box-shadow: 0 4px 12px rgba(15,118,110,0.28); }
+    .dist-slab-card.highlight-slab { border-left: 4px solid #d97706; }
+    .dist-slab-title { font-size: 12px; font-weight: 800; }
+    .dist-slab-val { font-size: 18px; font-weight: 800; margin: 3px 0; }
+    .dist-slab-sub { font-size: 11px; color: #475569; font-weight: 600; }
+    .dist-slab-card.active .dist-slab-sub { color: #ccfbf1; }
+
     /* Operator-wise Dashboard */
     .op-dash-head {
       display: flex;
@@ -461,7 +485,7 @@
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 12px; max-width: 900px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); padding: 20px; }
+    .modal { background: #fff; border-radius: 12px; max-width: 940px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); padding: 20px; }
     .modal.modal-sm { max-width: 420px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
     .modal-header h2 { margin: 0; font-size: 17px; }
@@ -560,7 +584,7 @@
     <div class="info-banner no-print" id="workflowBanner">
       <strong>स्मार्ट टिप्स:</strong>
       <span id="workflowText">
-        <b>लाल रंग</b> की पंक्तियाँ छूटी हुई पंचायतें हैं। टेबल में <b>Enter / Up-Down Arrow</b> से अगली-पिछली पंक्ति में जाएँ, <b>Ctrl+S</b> से सेव करें। <b>⚡ Bulk Assign</b> से एक साथ कई पंचायतें भरें।
+        <b>लाल रंग</b> की पंक्तियाँ छूटी हुई पंचायतें हैं। टेबल में <b>Enter / Up-Down Arrow</b> से अगली-पिछली पंक्ति में जाएँ, <b>Ctrl+S</b> से सेव करें। <b>📏 दूरी स्लैब रिपोर्ट</b> से 5–10, 10–15, 15–20 व 20–30 KM की रिपोर्ट देखें।
       </span>
     </div>
 
@@ -586,10 +610,10 @@
         <div class="stat-val" id="statOperators">0</div>
         <div class="stat-sub"><span class="stat-link-hint">👆 क्लिक कर पंचायत सूची देखें</span></div>
       </div>
-      <div class="stat-box orange clickable" onclick="quickFilterDist('FAR')" title="10+ KM दूर वाली पंचायतें देखें (कैंप प्लानिंग)">
-        <div class="stat-title">🏕️ दूरदराज (10+ KM)</div>
+      <div class="stat-box orange clickable" onclick="openDistanceReportModal()" title="5-10, 10-15, 15-20, 20-30 KM दूरी स्लैब रिपोर्ट खोलें">
+        <div class="stat-title">📏 दूरी रिपोर्ट (10+ KM)</div>
         <div class="stat-val" id="statDistFar">0</div>
-        <div class="stat-sub" id="statDistZero">0 KM (केंद्र यहीं): 0</div>
+        <div class="stat-sub" id="statDistZero">0 KM: 0 | 👆 स्लैब रिपोर्ट</div>
       </div>
       <div class="stat-box purple">
         <div class="stat-title">PVTG ग्राम पंचायत (YES)</div>
@@ -645,6 +669,7 @@
         <div class="btn-group">
           <button class="btn-primary" onclick="pullFromCloud(true)">🔄 लाइव सिंक</button>
           <button class="btn-danger" onclick="openPendingModal()">⚠️ छूटी पंचायतें (<span id="btnPendingCount">471</span>)</button>
+          <button class="btn-teal" onclick="openDistanceReportModal()">📏 दूरी स्लैब रिपोर्ट</button>
           <button class="btn-amber" onclick="openBulkAssignModal()">⚡ Bulk Assign</button>
           <button class="btn-outline" onclick="openErrorCheckModal()">🛡️ Error Check (<span id="btnErrCount">0</span>)</button>
           <button class="btn-mail" onclick="openEmailModal('SUMMARY')">📧 Email रिपोर्ट</button>
@@ -711,12 +736,17 @@
           </select>
         </div>
         <div class="field">
-          <label>दूरी (Distance Camp Filter)</label>
+          <label>दूरी (Distance Slab Filter)</label>
           <select id="distFilter" onchange="resetPageAndRender()">
             <option value="ALL">सभी दूरियाँ</option>
             <option value="ZERO">0 KM (केंद्र यहीं है)</option>
-            <option value="NEAR">1 से 10 KM</option>
-            <option value="FAR">10+ KM (दूरदराज / कैंप आवश्यक)</option>
+            <option value="0_5">1 से 5 KM (5 से कम)</option>
+            <option value="5_10">5 से 10 KM</option>
+            <option value="10_15">10 से 15 KM</option>
+            <option value="15_20">15 से 20 KM</option>
+            <option value="20_30">20 से 30 KM</option>
+            <option value="30_PLUS">30+ KM</option>
+            <option value="FAR">10+ KM (सभी दूरदराज)</option>
             <option value="EMPTY">दूरी खाली (भरी पंक्तियों में)</option>
           </select>
         </div>
@@ -779,6 +809,78 @@
         <div class="btn-group">
           <button class="btn-outline" onclick="changePage(-1)">⬅️ पिछला पेज</button>
           <button class="btn-outline" onclick="changePage(1)">अगला पेज ➡️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Distance Slab Report Modal -->
+  <div class="modal-backdrop no-print" id="distanceReportModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📏 दूरी स्लैब रिपोर्ट (5–10, 10–15, 15–20, 20–30 KM कवरेज)</h2>
+        <button class="close-btn" onclick="closeModal('distanceReportModal')">✖ बंद करें</button>
+      </div>
+      <div class="info-banner">
+        किसी भी दूरी स्लैब कार्ड पर क्लिक करें — नीचे दिखेगा कि उस दूरी में <b>कितने आधार केंद्र (Station ID / Operator)</b> और <b>कौन-कौन सी ग्राम पंचायतें</b> आ रही हैं।
+      </div>
+      <div class="btn-group" style="margin-bottom:10px; justify-content:space-between;">
+        <div class="btn-group">
+          <label style="font-weight:700; font-size:12px;">ब्लॉक चुनें:</label>
+          <select id="drBlockFilter" style="padding:6px 9px; border:1px solid #cbd5e1; border-radius:6px;" onchange="renderDistanceReportModal()"></select>
+        </div>
+        <div class="btn-group">
+          <button class="btn-mail" onclick="closeModal('distanceReportModal'); openEmailModal('DISTANCE_REPORT')">📧 Email भेजें</button>
+          <button class="btn-success" onclick="exportDistanceReportExcel()">📊 Excel रिपोर्ट</button>
+          <button class="btn-danger" onclick="exportDistanceReportPDF()">📄 PDF रिपोर्ट</button>
+        </div>
+      </div>
+
+      <div class="dist-slab-grid" id="drSlabCards"></div>
+
+      <div class="sub-box">
+        <h4>📊 ब्लॉक-वार एवं दूरी स्लैब सारांश तालिका (ग्राम पंचायतें / कवर आधार केंद्र)</h4>
+        <div class="mini-table-wrap" style="max-height:200px;">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Block</th>
+                <th>0 KM</th>
+                <th>1–5 KM</th>
+                <th style="background:#92400e;">5–10 KM</th>
+                <th style="background:#92400e;">10–15 KM</th>
+                <th style="background:#92400e;">15–20 KM</th>
+                <th style="background:#92400e;">20–30 KM</th>
+                <th>30+ KM</th>
+                <th>खाली</th>
+              </tr>
+            </thead>
+            <tbody id="drMatrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sub-box" style="margin-bottom:0;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <h4 id="drDetailTitle" style="margin:0;">📋 चुने हुए स्लैब की पंचायतें व आधार केंद्र</h4>
+          <button class="btn-primary" style="padding:4px 10px; font-size:11.5px;" onclick="applyDistSlabToMainTable()">🔍 मुख्य टेबल में यही स्लैब दिखाएं</button>
+        </div>
+        <div class="mini-table-wrap" style="max-height:250px;">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th style="width:45px;">#</th>
+                <th style="width:90px;">Block</th>
+                <th>Gram Panchayat</th>
+                <th style="width:85px;">Distance</th>
+                <th>Aadhaar Operator</th>
+                <th style="width:90px;">Station ID</th>
+                <th>Kendra Location</th>
+                <th style="width:75px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="drDetailBody"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -966,6 +1068,7 @@
           <label>2. रिपोर्ट चुनें:</label>
           <select id="em_type" onchange="onEmailTypeChange()">
             <option value="SUMMARY">📊 समग्र एवं ब्लॉक-वार प्रगति रिपोर्ट (Summary)</option>
+            <option value="DISTANCE_REPORT">📏 दूरी स्लैब रिपोर्ट (5–10, 10–15, 15–20, 20–30 KM)</option>
             <option value="PENDING">⚠️ खाली / छूटी हुई पंचायतों की सूची (Pending)</option>
             <option value="OPERATOR_SUMMARY">🧑‍💻 ऑपरेटर-वार पंचायत गिनती रिपोर्ट</option>
             <option value="SINGLE_OPERATOR">👤 किसी एक ऑपरेटर की पंचायतें</option>
@@ -1630,11 +1733,7 @@ const LIST_LABELS = {
 };
 const ALL_LIST_KEYS = ["stationId", "operator", "operatorId", "mobile", "location"];
 </script>
-यहाँ **PART 2** है। इसे **Part 1** के `</script>` के ठीक नीचे पेस्ट करें और `index.html` फाइल को सेव करके ब्राउज़र में खोलें (या पेज को **Refresh / Ctrl+F5** करें):
-
-### 📦 PART 2 (इसे Part 1 के ठीक नीचे पेस्ट करें)
-
-```html
+html
 <script>
 const APP_PREFIX = "gp_aadhaar_live_v1";
 const ROLE_CONFIG = {
@@ -1642,6 +1741,17 @@ const ROLE_CONFIG = {
   op2: { label: "OPERATOR 2", cls: "role-op2", subtitle: "मोड: Operator 2 — लाइव सिंक + Station ID ऑटो-फिल" },
   admin: { label: "ADMIN (MASTER)", cls: "role-admin", subtitle: "मोड: Admin Master — लाइव सिंक, Row Lock, Bulk Assign व रिपोर्ट" }
 };
+
+const DIST_SLABS = [
+  { key: "ZERO", label: "0 KM (केंद्र यहीं)", highlight: false, match: km => km === 0 },
+  { key: "0_5", label: "1 से 5 KM (5 से कम)", highlight: false, match: km => km !== null && km > 0 && km < 5 },
+  { key: "5_10", label: "5 से 10 KM", highlight: true, match: km => km !== null && km >= 5 && km < 10 },
+  { key: "10_15", label: "10 से 15 KM", highlight: true, match: km => km !== null && km >= 10 && km < 15 },
+  { key: "15_20", label: "15 से 20 KM", highlight: true, match: km => km !== null && km >= 15 && km < 20 },
+  { key: "20_30", label: "20 से 30 KM", highlight: true, match: km => km !== null && km >= 20 && km <= 30 },
+  { key: "30_PLUS", label: "30+ KM", highlight: false, match: km => km !== null && km > 30 },
+  { key: "EMPTY", label: "दूरी खाली", highlight: false, match: km => km === null }
+];
 
 function safeJsonGet(key, fallback) {
   try {
@@ -1676,6 +1786,7 @@ let extraSeq = 1;
 let lastKnownConfigVersion = 0;
 let isSyncing = false;
 let selectedOpDashKey = null;
+let selectedDistSlabKey = "5_10";
 let opDashCollapsed = false;
 let blkProgCollapsed = false;
 let bulkSelectedCodes = new Set();
@@ -2006,6 +2117,7 @@ function rebuildGpMeta() {
   fillBlockSelect(document.getElementById("opDashBlockFilter"), "सभी ब्लॉक");
   fillBlockSelect(document.getElementById("baBlockFilter"), "सभी ब्लॉक");
   fillBlockSelect(document.getElementById("em_blkSelect"), "सभी ब्लॉक");
+  fillBlockSelect(document.getElementById("drBlockFilter"), "सभी ब्लॉक");
 
   const bdl = document.getElementById("blockDatalist");
   if (bdl) bdl.innerHTML = blocks.map(b => `<option value="${esc(b)}"></option>`).join("");
@@ -2157,9 +2269,9 @@ function switchRole(role, initial = false) {
 
   const wfText = document.getElementById("workflowText");
   if (role === "admin") {
-    wfText.innerHTML = `आप <b>Admin</b> मोड में हैं। आप <b>🔒 Row Lock</b>, <b>⚡ Bulk Assign</b>, <b>🛡️ Error Check</b> व <b>📧 Email रिपोर्ट</b> चला सकते हैं। लाल पंक्तियाँ छूटी पंचायतें हैं।`;
+    wfText.innerHTML = `आप <b>Admin</b> मोड में हैं। आप <b>🔒 Row Lock</b>, <b>📏 दूरी स्लैब रिपोर्ट</b>, <b>⚡ Bulk Assign</b> व <b>📧 Email रिपोर्ट</b> चला सकते हैं। लाल पंक्तियाँ छूटी पंचायतें हैं।`;
   } else {
-    wfText.innerHTML = `आप <b>${ROLE_CONFIG[role].label}</b> मोड में हैं। <b>लाल पंक्तियाँ</b> छूटी हुई पंचायतें हैं। टेबल में <b>Enter / Arrow Keys</b> से तेज़ एंट्री करें व <b>Ctrl+S</b> से सेव करें।`;
+    wfText.innerHTML = `आप <b>${ROLE_CONFIG[role].label}</b> मोड में हैं। <b>लाल पंक्तियाँ</b> छूटी हुई पंचायतें हैं। टेबल में <b>Enter / Arrow Keys</b> से तेज़ एंट्री करें व <b>📏 दूरी स्लैब रिपोर्ट</b> देखें।`;
   }
 
   const rawLoaded = safeJsonGet(getStorageKey(), {});
@@ -2218,12 +2330,197 @@ function quickFilterStatus(statusVal) {
   document.getElementById("gpTable").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function quickFilterDist(distVal) {
-  document.getElementById("distFilter").value = distVal;
-  document.getElementById("statusFilter").value = "ALL";
+/* ---------------- Distance Slab Report (5-10, 10-15, 15-20, 20-30 KM) ---------------- */
+function getDistanceSlabStats(blockFilter = "ALL") {
+  const slabs = DIST_SLABS.map(s => ({
+    ...s,
+    gpSet: new Set(),
+    kendraSet: new Set(),
+    rows: []
+  }));
+  const matrixMap = {};
+  for (const [, block] of gpsList) {
+    if (blockFilter !== "ALL" && block !== blockFilter) continue;
+    if (!matrixMap[block]) {
+      matrixMap[block] = { block };
+      DIST_SLABS.forEach(s => { matrixMap[block][s.key] = { gpSet: new Set(), kendraSet: new Set() }; });
+    }
+  }
+
+  for (const row of getAllDisplayRows()) {
+    if (blockFilter !== "ALL" && row.block !== blockFilter) continue;
+    const rec = entries[row.rowKey];
+    if (!isRowFilled(rec, row.rowKey)) continue;
+
+    const km = parseDistanceKm(rec.distance);
+    const slab = slabs.find(s => s.match(km)) || slabs[slabs.length - 1];
+    const kendraKey = (rec.stationId || "").trim().toUpperCase() || (rec.operator || "").trim().toUpperCase() || row.rowKey;
+
+    slab.gpSet.add(row.gpCode);
+    slab.kendraSet.add(kendraKey);
+    slab.rows.push({
+      rowKey: row.rowKey, sno: row.sno, block: row.block, code: row.code, gp: row.gp,
+      distance: rec.distance || "-", km,
+      operator: rec.operator || "-", stationId: rec.stationId || "-",
+      mobile: rec.mobile || "-", location: rec.location || "-"
+    });
+
+    if (matrixMap[row.block]) {
+      matrixMap[row.block][slab.key].gpSet.add(row.gpCode);
+      matrixMap[row.block][slab.key].kendraSet.add(kendraKey);
+    }
+  }
+
+  return { slabs, matrix: Object.values(matrixMap) };
+}
+
+function openDistanceReportModal() {
+  const drf = document.getElementById("drBlockFilter");
+  if (drf) drf.value = document.getElementById("blockFilter").value || "ALL";
+  if (!selectedDistSlabKey) selectedDistSlabKey = "5_10";
+  renderDistanceReportModal();
+  document.getElementById("distanceReportModal").classList.add("open");
+}
+
+function selectDistSlabCard(slabKey) {
+  selectedDistSlabKey = slabKey;
+  renderDistanceReportModal();
+}
+
+function renderDistanceReportModal() {
+  const blk = document.getElementById("drBlockFilter")?.value || "ALL";
+  const { slabs, matrix } = getDistanceSlabStats(blk);
+
+  const cardsEl = document.getElementById("drSlabCards");
+  if (cardsEl) {
+    cardsEl.innerHTML = slabs.map(s => `
+      <button type="button" class="dist-slab-card ${s.highlight ? 'highlight-slab' : ''} ${selectedDistSlabKey === s.key ? 'active' : ''}" onclick="selectDistSlabCard('${s.key}')">
+        <div class="dist-slab-title">${esc(s.label)}</div>
+        <div class="dist-slab-val">${s.gpSet.size} पंचायतें</div>
+        <div class="dist-slab-sub">कवर आधार केंद्र: <b>${s.kendraSet.size}</b> (${s.rows.length} एंट्री)</div>
+      </button>
+    `).join("");
+  }
+
+  const matBody = document.getElementById("drMatrixBody");
+  if (matBody) {
+    const keys = DIST_SLABS.map(s => s.key);
+    matBody.innerHTML = matrix.map(m => `
+      <tr>
+        <td><strong>${esc(m.block)}</strong></td>
+        ${keys.map(k => `<td><b>${m[k].gpSet.size}</b> GP <span style="color:#475569; font-size:10.5px;">(${m[k].kendraSet.size} केंद्र)</span></td>`).join("")}
+      </tr>
+    `).join("");
+  }
+
+  const activeSlab = slabs.find(s => s.key === selectedDistSlabKey) || slabs[2];
+  document.getElementById("drDetailTitle").textContent = `📋 ${activeSlab.label} — ${activeSlab.gpSet.size} पंचायतें (${activeSlab.kendraSet.size} आधार केंद्र कवर कर रहे हैं)`;
+  const detBody = document.getElementById("drDetailBody");
+  if (!activeSlab.rows.length) {
+    detBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748b;">इस दूरी स्लैब में अभी कोई एंट्री नहीं है।</td></tr>`;
+    return;
+  }
+  detBody.innerHTML = activeSlab.rows.map((r, i) => `
+    <tr>
+      <td><strong>${i + 1}</strong></td>
+      <td>${esc(r.block)}</td>
+      <td><strong>${esc(r.gp)}</strong> <code style="font-size:10.5px;">(${esc(r.code)})</code></td>
+      <td><span class="badge b-op1">${esc(r.distance)}</span></td>
+      <td>${esc(r.operator)}</td>
+      <td><code>${esc(r.stationId)}</code></td>
+      <td>${esc(r.location)}</td>
+      <td><button class="btn-mini" onclick="closeModal('distanceReportModal'); openFormModal('${escAttr(r.rowKey)}')">📝 एडिट</button></td>
+    </tr>
+  `).join("");
+}
+
+function applyDistSlabToMainTable() {
+  const blk = document.getElementById("drBlockFilter")?.value || "ALL";
+  document.getElementById("blockFilter").value = blk;
+  document.getElementById("distFilter").value = selectedDistSlabKey || "ALL";
+  document.getElementById("statusFilter").value = "FILLED";
+  closeModal("distanceReportModal");
   resetPageAndRender();
+  renderBlockProgress();
   document.getElementById("gpTable").scrollIntoView({ behavior: "smooth", block: "start" });
-  showToast("10+ KM दूरी वाली पंचायतें फिल्टर की गईं");
+}
+
+function exportDistanceReportExcel() {
+  const blk = document.getElementById("drBlockFilter")?.value || "ALL";
+  const { slabs, matrix } = getDistanceSlabStats(blk);
+  const aoa = [
+    ["DISTANCE SLAB SUMMARY REPORT", `Block: ${blk}`, `Date: ${new Date().toLocaleDateString("en-IN")}`],
+    [],
+    ["Distance Slab", "Gram Panchayats Covered", "Unique Aadhaar Kendras (Station/Operator)", "Total Entries"],
+    ...slabs.map(s => [s.label, s.gpSet.size, s.kendraSet.size, s.rows.length]),
+    [],
+    ["BLOCK-WISE MATRIX (GP Count / Kendra Count)"],
+    ["Block", ...slabs.map(s => s.label)],
+    ...matrix.map(m => [m.block, ...slabs.map(s => `${m[s.key].gpSet.size} GP / ${m[s.key].kendraSet.size} Kendra`)]),
+    [],
+    ["DETAILED SLAB-WISE LIST"],
+    ["Slab", "Block", "LGD Code", "Gram Panchayat", "Distance", "Operator Name", "Station ID", "Mobile", "Kendra Location"]
+  ];
+  for (const s of slabs) {
+    for (const r of s.rows) {
+      aoa.push([s.label, r.block, r.code, r.gp, r.distance, r.operator, r.stationId, r.mobile, r.location]);
+    }
+  }
+  exportAoaAsExcel(aoa, `Distance_Slab_Report_${blk}_${new Date().toISOString().slice(0, 10)}.xlsx`, "DISTANCE_REPORT", [{ wch: 22 }, { wch: 15 }, { wch: 14 }, { wch: 24 }, { wch: 12 }, { wch: 24 }, { wch: 13 }, { wch: 14 }, { wch: 30 }]);
+  showToast("दूरी स्लैब Excel रिपोर्ट डाउनलोड हो गई");
+}
+
+function exportDistanceReportPDF() {
+  if (!(window.jspdf && window.jspdf.jsPDF)) { alert("PDF लाइब्रेरी लोड नहीं हुई।"); return; }
+  const blk = document.getElementById("drBlockFilter")?.value || "ALL";
+  const { slabs, matrix } = getDistanceSlabStats(blk);
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
+
+  doc.setFontSize(15);
+  doc.text(`Kabirdham - Aadhaar Kendra Distance Slab Coverage Report (${blk})`, 30, 32);
+  doc.setFontSize(9);
+  doc.text(`Generated: ${new Date().toLocaleString("en-IN")}`, 30, 46);
+
+  const slabPdfLabels = { ZERO: "0 KM", "0_5": "1-5 KM", "5_10": "5-10 KM", "10_15": "10-15 KM", "15_20": "15-20 KM", "20_30": "20-30 KM", "30_PLUS": "30+ KM", EMPTY: "Empty" };
+
+  doc.autoTable({
+    head: [["Distance Slab", "Gram Panchayats", "Covering Aadhaar Kendras", "Total Entries"]],
+    body: slabs.map(s => [slabPdfLabels[s.key] || s.key, s.gpSet.size, s.kendraSet.size, s.rows.length]),
+    startY: 56,
+    styles: { fontSize: 8.5, cellPadding: 4 },
+    headStyles: { fillColor: [15, 118, 110], textColor: 255, fontStyle: "bold" },
+    margin: { left: 30, right: 30 }
+  });
+
+  const y2 = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 18 : 220;
+  doc.setFontSize(11);
+  doc.text("Block-wise Distance Matrix (GP / Kendra)", 30, y2);
+  doc.autoTable({
+    head: [["Block", ...slabs.map(s => slabPdfLabels[s.key] || s.key)]],
+    body: matrix.map(m => [m.block, ...slabs.map(s => `${m[s.key].gpSet.size} / ${m[s.key].kendraSet.size}`)]),
+    startY: y2 + 6,
+    styles: { fontSize: 8, cellPadding: 3.5 },
+    headStyles: { fillColor: [30, 58, 138], textColor: 255, fontStyle: "bold" },
+    margin: { left: 30, right: 30 }
+  });
+
+  const activeSlab = slabs.find(s => s.key === selectedDistSlabKey) || slabs[2];
+  if (activeSlab.rows.length) {
+    doc.addPage();
+    doc.setFontSize(12);
+    doc.text(`Detailed List for Slab: ${slabPdfLabels[activeSlab.key] || activeSlab.key} (${activeSlab.gpSet.size} GPs, ${activeSlab.kendraSet.size} Kendras)`, 30, 30);
+    doc.autoTable({
+      head: [["#", "Block", "LGD Code", "Gram Panchayat", "Distance", "Operator Name", "Station ID", "Kendra Location"]],
+      body: activeSlab.rows.map((r, i) => [i + 1, r.block, r.code, r.gp, r.distance, r.operator, r.stationId, r.location]),
+      startY: 40,
+      styles: { fontSize: 7.5, cellPadding: 3 },
+      headStyles: { fillColor: [30, 41, 59], textColor: 255, fontStyle: "bold" },
+      margin: { left: 25, right: 25 }
+    });
+  }
+  doc.save(`Distance_Slab_Report_${blk}_${new Date().toISOString().slice(0, 10)}.pdf`);
+  showToast("दूरी स्लैब PDF रिपोर्ट डाउनलोड हो गई");
 }
 
 /* ---------------- Activity Log ---------------- */
@@ -2253,7 +2550,7 @@ function scheduleRowSaveLog(rowKey) {
     const gpCode = getGpCodeFromRowKey(rowKey);
     const gpName = GP_BY_CODE[gpCode] ? GP_BY_CODE[gpCode][3] : gpCode;
     if (!rec) logActivity("CLEAR_ROW", gpCode, gpName, "डेटा हटाया गया");
-    else logActivity("UPDATE_ROW", gpCode, gpName, `Op: ${rec.operator || "-"}, STN: ${rec.stationId || "-"}, Mob: ${rec.mobile || "-"}`);
+    else logActivity("UPDATE_ROW", gpCode, gpName, `Op: ${rec.operator || "-"}, STN: ${rec.stationId || "-"}, Dist: ${rec.distance || "-"}`);
   }, 1800);
 }
 
@@ -2419,6 +2716,7 @@ function fillPendingGp(gpCode) {
 function applyPendingFilterToMainTable() {
   document.getElementById("blockFilter").value = document.getElementById("pendingBlockFilter").value || "ALL";
   document.getElementById("statusFilter").value = "PENDING";
+  document.getElementById("distFilter").value = "ALL";
   document.getElementById("searchInput").value = "";
   closeModal("pendingModal");
   resetPageAndRender();
@@ -2933,7 +3231,7 @@ function openEmailModal(defaultType = "SUMMARY", preselectOpKey = null) {
 function onEmailTypeChange() {
   const t = document.getElementById("em_type").value;
   document.getElementById("em_opWrap").style.display = (t === "SINGLE_OPERATOR") ? "block" : "none";
-  document.getElementById("em_blkWrap").style.display = (t === "PENDING") ? "block" : "none";
+  document.getElementById("em_blkWrap").style.display = (t === "PENDING" || t === "DISTANCE_REPORT") ? "block" : "none";
   buildEmailContent();
 }
 
@@ -2952,6 +3250,13 @@ function buildEmailContent() {
     subject = `Kabirdham GP Aadhaar Kendra Progress Report (${dateStr})`;
     const blkLines = blkStats.map(b => `- ${b.block}: Total ${b.total} | Filled ${b.filled} | Pending ${b.pending} (${b.pct}%) | 0KM: ${b.dist0} | 10+KM: ${b.dist10Plus}`).join("\n");
     body = `नमस्ते,\n\nजिला कबीरधाम ग्राम पंचायत वार आधार केंद्र प्रगति रिपोर्ट (${dateStr}):\n\nकुल ग्राम पंचायत: ${totalGps}\nभरी हुई (Completed): ${filledGps} (${pct}%)\nशेष / छूटी हुई (Pending): ${pendingList.length}\n\nब्लॉक-वार विवरण:\n${blkLines}\n\nसादर,\n${getCurrentUserLabel()}`;
+  } else if (t === "DISTANCE_REPORT") {
+    const blk = document.getElementById("em_blkSelect").value || "ALL";
+    const { slabs, matrix } = getDistanceSlabStats(blk);
+    subject = `Aadhaar Kendra Distance Slab Report (${blk === "ALL" ? "All Blocks" : blk}) - ${dateStr}`;
+    const slabLines = slabs.map(s => `- ${s.label}: ${s.gpSet.size} ग्राम पंचायतें | ${s.kendraSet.size} आधार केंद्र कवर कर रहे हैं`).join("\n");
+    const matLines = matrix.map(m => `- ${m.block}: 5-10KM (${m["5_10"].gpSet.size} GP/${m["5_10"].kendraSet.size} केंद्र) | 10-15KM (${m["10_15"].gpSet.size}/${m["10_15"].kendraSet.size}) | 15-20KM (${m["15_20"].gpSet.size}/${m["15_20"].kendraSet.size}) | 20-30KM (${m["20_30"].gpSet.size}/${m["20_30"].kendraSet.size})`).join("\n");
+    body = `नमस्ते,\n\nदूरी स्लैब अनुसार आधार केंद्र कवरेज रिपोर्ट (${blk === "ALL" ? "सभी ब्लॉक" : blk}, ${dateStr}):\n\n${slabLines}\n\nब्लॉक-वार 5–30 KM सारांश:\n${matLines}\n\nसादर,\n${getCurrentUserLabel()}`;
   } else if (t === "PENDING") {
     const blk = document.getElementById("em_blkSelect").value || "ALL";
     const list = pendingList.filter(g => blk === "ALL" || g.block === blk);
@@ -3992,11 +4297,14 @@ function getFilteredRows() {
     if (st === "admin" && (!filled || rec.modifiedBy !== "admin")) return false;
 
     if (df !== "ALL") {
+      if (!filled) return false;
       const km = parseDistanceKm(rec.distance);
-      if (df === "ZERO" && km !== 0) return false;
-      if (df === "NEAR" && (km === null || km <= 0 || km >= 10)) return false;
-      if (df === "FAR" && (km === null || km < 10)) return false;
-      if (df === "EMPTY" && (!filled || (rec.distance || "").trim() !== "")) return false;
+      if (df === "FAR") {
+        if (km === null || km < 10) return false;
+      } else {
+        const slab = DIST_SLABS.find(s => s.key === df);
+        if (slab && !slab.match(km)) return false;
+      }
     }
 
     if (pv !== "ALL" && (rec.pvtg || "") !== pv) return false;
@@ -4165,7 +4473,7 @@ function updateStats() {
   if (btnPending) btnPending.textContent = pendingCount;
   document.getElementById("statPercent").textContent = `${totalGps ? ((filledGps / totalGps) * 100).toFixed(1) : "0.0"}% पूर्ण | कुल एंट्री: ${totalFilledEntries}`;
   document.getElementById("statDistFar").textContent = distFarSet.size;
-  document.getElementById("statDistZero").textContent = `0 KM (केंद्र यहीं): ${dist0Set.size}`;
+  document.getElementById("statDistZero").textContent = `0 KM: ${dist0Set.size} | 👆 स्लैब रिपोर्ट`;
   document.getElementById("statPvtg").textContent = pvtgYes;
   document.getElementById("statPvtgNo").textContent = `NO: ${pvtgNo} | 🔒 लॉक: ${lockedCount}`;
   document.getElementById("statSources").textContent = `Op1: ${op1} | Op2: ${op2} | Adm: ${adm}`;
@@ -4178,6 +4486,7 @@ function updateStats() {
   renderOperatorDashboard();
   if (document.getElementById("pendingModal").classList.contains("open")) renderPendingModalList();
   if (document.getElementById("errorCheckModal").classList.contains("open")) renderErrorCheckList();
+  if (document.getElementById("distanceReportModal").classList.contains("open")) renderDistanceReportModal();
 }
 
 /* ---------------- Modal Form Entry ---------------- */
@@ -4299,7 +4608,7 @@ function buildBackupPayload() {
   let filledCount = 0;
   for (const [k, rec] of Object.entries(cleanEntries)) if (isRowFilled(rec, k)) filledCount++;
   return {
-    app: "GP_AADHAAR_MASTER", version: 10, role: activeRole, operatorDisplayName: getCurrentUserLabel(),
+    app: "GP_AADHAAR_MASTER", version: 11, role: activeRole, operatorDisplayName: getCurrentUserLabel(),
     exportedAt: new Date().toISOString(), filledCount, gpsList, dropdownLists, customStationMaster, entries: cleanEntries
   };
 }
@@ -4545,38 +4854,52 @@ function exportPDF() {
     const doc = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
 
     const blkStats = getBlockWiseStats();
+    const { slabs } = getDistanceSlabStats("ALL");
     const opGroups = getOperatorDashboardGroups("ALL", false);
     const totalGps = gpsList.length;
     const pendCount = getPendingPanchayats().length;
     const filledCount = totalGps - pendCount;
     const pct = totalGps ? ((filledCount / totalGps) * 100).toFixed(1) : "0.0";
+    const slabPdfLabels = { ZERO: "0 KM", "0_5": "1-5 KM", "5_10": "5-10 KM", "10_15": "10-15 KM", "15_20": "15-20 KM", "20_30": "20-30 KM", "30_PLUS": "30+ KM", EMPTY: "Empty" };
 
-    doc.setFontSize(16);
-    doc.text("District Kabirdham - Gram Panchayat Aadhaar Kendra Coverage Report", 30, 34);
-    doc.setFontSize(9.5);
-    doc.text(`Generated By: ${ROLE_CONFIG[activeRole].label} (${getCurrentUserLabel()}) | Date: ${new Date().toLocaleString("en-IN")}`, 30, 50);
-    doc.text(`Overall Progress: ${filledCount} / ${totalGps} Gram Panchayats Completed (${pct}%) | Pending: ${pendCount} | Active Operators: ${opGroups.length}`, 30, 64);
+    doc.setFontSize(15);
+    doc.text("District Kabirdham - Gram Panchayat Aadhaar Kendra Coverage Report", 30, 32);
+    doc.setFontSize(9);
+    doc.text(`Generated By: ${ROLE_CONFIG[activeRole].label} (${getCurrentUserLabel()}) | Date: ${new Date().toLocaleString("en-IN")}`, 30, 46);
+    doc.text(`Overall Progress: ${filledCount} / ${totalGps} Completed (${pct}%) | Pending: ${pendCount} | Active Operators: ${opGroups.length}`, 30, 59);
 
-    doc.setFontSize(11);
-    doc.text("1. Block-wise Coverage & Distance Summary", 30, 88);
+    doc.setFontSize(10.5);
+    doc.text("1. Block-wise Coverage Summary", 30, 79);
     doc.autoTable({
       head: [["Block", "Total GP", "Completed", "Pending", "Completion %", "0 KM (At GP)", "10+ KM (Camp Needed)"]],
       body: blkStats.map(b => [b.block, b.total, b.filled, b.pending, b.pct + "%", b.dist0, b.dist10Plus]),
-      startY: 94,
-      styles: { fontSize: 8.5, cellPadding: 4 },
+      startY: 85,
+      styles: { fontSize: 8, cellPadding: 3.5 },
       headStyles: { fillColor: [30, 58, 138], textColor: 255, fontStyle: "bold" },
       margin: { left: 30, right: 30 }
     });
 
-    const afterBlkY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 18 : 220;
-    doc.setFontSize(11);
-    doc.text("2. Operator-wise Assigned Gram Panchayats Summary", 30, afterBlkY);
+    const y2 = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 14 : 200;
+    doc.setFontSize(10.5);
+    doc.text("2. Distance Slab Coverage Summary (5-10, 10-15, 15-20, 20-30 KM)", 30, y2);
+    doc.autoTable({
+      head: [["Distance Slab", "Gram Panchayats Covered", "Unique Aadhaar Kendras", "Total Entries"]],
+      body: slabs.map(s => [slabPdfLabels[s.key] || s.key, s.gpSet.size, s.kendraSet.size, s.rows.length]),
+      startY: y2 + 5,
+      styles: { fontSize: 8, cellPadding: 3 },
+      headStyles: { fillColor: [15, 118, 110], textColor: 255, fontStyle: "bold" },
+      margin: { left: 30, right: 30 }
+    });
+
+    const y3 = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 14 : 340;
+    doc.setFontSize(10.5);
+    doc.text("3. Operator-wise Assigned Gram Panchayats Summary", 30, y3);
     doc.autoTable({
       head: [["#", "Operator Name", "Station ID(s)", "Mobile No.", "Assigned GPs"]],
       body: opGroups.length ? opGroups.map((g, i) => [i + 1, g.name, Array.from(g.stationIds).join(", ") || "-", Array.from(g.mobiles).join(", ") || "-", g.rows.length]) : [["-", "No active operator entries yet", "-", "-", 0]],
-      startY: afterBlkY + 6,
-      styles: { fontSize: 8, cellPadding: 3.5 },
-      headStyles: { fillColor: [15, 118, 110], textColor: 255, fontStyle: "bold" },
+      startY: y3 + 5,
+      styles: { fontSize: 7.8, cellPadding: 3 },
+      headStyles: { fillColor: [109, 40, 217], textColor: 255, fontStyle: "bold" },
       margin: { left: 30, right: 30 }
     });
 
